@@ -88,6 +88,15 @@ Podklady: [tabulka Wi‑Fi kanálů Cisco](https://www.cisco.com/en/US/docs/wire
 
 Písmo má 16 úrovní vyhlazení a vykresluje se po řádcích bez velkého framebufferu. Zdroj písma, licence a postup regenerace jsou v [assets/fonts](assets/fonts/README.md); běžné sestavení používá hotová rastrová data a nepotřebuje fontový server ani TTF parser.
 
+<details>
+<summary>Náhled os v detailu 40 a 16 MHz</summary>
+
+![Detail 40 MHz s přepočítanými kanály](docs/images/detail40.png)
+
+![Detail 16 MHz kolem BLE advertising kanálu 38](docs/images/detail16.png)
+
+</details>
+
 ## Hotový firmware a první instalace
 
 Připravené obrazy jsou ve složce [firmware](firmware/):
@@ -207,6 +216,8 @@ python tools/check_spectrum.py --port COM4 --milliseconds 500 --stats
 Pro stálé podmínky nejprve GUI pozastav a po testu obnov pomocí `RUN`. Jednotlivé příkazy a lokální měření neprobíhají souběžně.
 
 Na ověřené desce proběhlo **24 běhů, 2 617 snímků s platným CRC a 3 962 FFT**. [Report](validation/rf-test-espd35-rev1.json) ověřuje protokol, konzistenci dat a průběh výpočtu, nikoli kalibraci amplitudy, přesnost kmitočtu nebo zachycení všech krátkých signálů.
+
+Při aktualizaci rozhraní byly navíc na běžící desce ověřeny polohy 13 referenčních značek v panoramatu a detailech, skrytí BLE středů mimo výřez, reprodukovatelnost rastrových fontů a CRC záznamu 4096 I/Q vzorků. [Výsledky kontroly UI](validation/ui-refresh.json).
 
 ## Řešení problémů
 

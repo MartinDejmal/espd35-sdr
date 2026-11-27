@@ -5,11 +5,11 @@
   "physical_flash_tested_bytes": 16777216,
   "firmware_flash_bytes": 2097152,
   "full_image_offset": "0x0",
-  "source_revision": "47f543a2da9f42a2fc17ef6006daaa1bed92ed51",
+  "source_revision": "379737c5262a98fe4d61e4da2b0bfb5b423565f5",
   "embedded_build": {
-    "revision": "47f543a2da9f42a2fc17ef6006daaa1bed92ed51",
+    "revision": "379737c5262a98fe4d61e4da2b0bfb5b423565f5",
     "build_date": "2026-11-27",
-    "build_timestamp": "2026-11-27T22:44:54Z",
+    "build_timestamp": "2026-11-27T22:56:19Z",
     "profile": "esp32"
   },
   "dependencies": {
@@ -18,15 +18,15 @@
   },
   "esp_idf_tested": "5.5.4",
   "xtensa_gcc_tested": "14.2.0",
-  "packaged_utc": "2026-11-27T22:46:08.352951+00:00",
+  "packaged_utc": "2026-11-27T22:58:37.299937+00:00",
   "files": {
     "espd35-spectrum-v1-app.bin": {
-      "bytes": 751680,
-      "sha256": "8efc7f5211c89ff4aef713216af853e597a4fc1c7083a4974f27d4765b0f5e00"
+      "bytes": 774432,
+      "sha256": "c1a314a7b6176d2410f981f9e8d9ccb7b579d7d8d1a64989e1aa6109508f2d86"
     },
     "espd35-spectrum-v1-full.bin": {
       "bytes": 2097152,
-      "sha256": "eca53ab5576ab6d22a7f1bfd4808942ebe53e8f69e3eb3b308ac0e1c6cc273f9"
+      "sha256": "55c9a2b6504714558b6bf6424b89f5565e887bac69e76dd48f5e6246e82ad372"
     }
   }
 }

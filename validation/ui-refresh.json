@@ -1,0 +1,112 @@
+{
+  "source_revision": "379737c5262a98fe4d61e4da2b0bfb5b423565f5",
+  "ui_checks": [
+    {
+      "pixel": [
+        101,
+        172
+      ],
+      "rgb": "c1d9ff"
+    },
+    {
+      "pixel": [
+        229,
+        172
+      ],
+      "rgb": "c1d9ff"
+    },
+    {
+      "pixel": [
+        358,
+        172
+      ],
+      "rgb": "c1d9ff"
+    },
+    {
+      "pixel": [
+        409,
+        172
+      ],
+      "rgb": "8ab9ff"
+    },
+    {
+      "pixel": [
+        471,
+        172
+      ],
+      "rgb": "8ab9ff"
+    },
+    {
+      "pixel": [
+        65,
+        187
+      ],
+      "rgb": "a2d697"
+    },
+    {
+      "pixel": [
+        450,
+        187
+      ],
+      "rgb": "a2d697"
+    },
+    {
+      "pixel": [
+        50,
+        202
+      ],
+      "rgb": "d3a4f4"
+    },
+    {
+      "pixel": [
+        173,
+        202
+      ],
+      "rgb": "d3a4f4"
+    },
+    {
+      "pixel": [
+        450,
+        202
+      ],
+      "rgb": "d3a4f4"
+    },
+    {
+      "pixel": [
+        83,
+        202
+      ],
+      "rgb": "d3a4f4"
+    },
+    {
+      "pixel": [
+        471,
+        172
+      ],
+      "rgb": "c1d9ff"
+    },
+    {
+      "pixel": [
+        255,
+        202
+      ],
+      "rgb": "d3a4f4"
+    }
+  ],
+  "offscreen_ble_hidden": true,
+  "iq_samples": 4096,
+  "iq_crc_valid": true,
+  "status": {
+    "sweeps": 33,
+    "failures": 0,
+    "touch": true,
+    "touch_x": -1,
+    "touch_y": -1,
+    "view": 0,
+    "gain": 40,
+    "heap": 112824,
+    "uptime_s": 31
+  },
+  "font_regeneration_deterministic": true,
+  "font_source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+}
