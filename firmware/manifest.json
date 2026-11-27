@@ -1,0 +1,32 @@
+{
+  "board": "LaskaKit ESPD-3.5 rev. 1.0",
+  "module": "ESP32-WROOM-32E",
+  "target": "esp32",
+  "physical_flash_tested_bytes": 16777216,
+  "firmware_flash_bytes": 2097152,
+  "full_image_offset": "0x0",
+  "source_revision": "47f543a2da9f42a2fc17ef6006daaa1bed92ed51",
+  "embedded_build": {
+    "revision": "47f543a2da9f42a2fc17ef6006daaa1bed92ed51",
+    "build_date": "2026-11-27",
+    "build_timestamp": "2026-11-27T22:44:54Z",
+    "profile": "esp32"
+  },
+  "dependencies": {
+    "esp-dsp": "a53a0756833c045311ea1d79a2badf495cdfde4c",
+    "LovyanGFX": "dd228d15a03900ce658fd62e120dc7cc489915dd"
+  },
+  "esp_idf_tested": "5.5.4",
+  "xtensa_gcc_tested": "14.2.0",
+  "packaged_utc": "2026-11-27T22:46:08.352951+00:00",
+  "files": {
+    "espd35-spectrum-v1-app.bin": {
+      "bytes": 751680,
+      "sha256": "8efc7f5211c89ff4aef713216af853e597a4fc1c7083a4974f27d4765b0f5e00"
+    },
+    "espd35-spectrum-v1-full.bin": {
+      "bytes": 2097152,
+      "sha256": "eca53ab5576ab6d22a7f1bfd4808942ebe53e8f69e3eb3b308ac0e1c6cc273f9"
+    }
+  }
+}
