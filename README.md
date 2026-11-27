@@ -45,6 +45,8 @@ Příjem využívá vestavěnou anténu ESP32. Slot microSD, měření baterie a
 - Detail o šířce **40 MHz** nebo **16 MHz** kolem vybraného středu.
 - Lokální 512bodová FFT s Hannovým oknem a průměrováním čtyř záznamů na naladění.
 - Tyrkysová aktuální křivka, oranžová uchovávaná maxima a barevný waterfall.
+- Vyhlazené písmo odvozené z Inter, přehledné stavové značky a zaoblená tlačítka.
+- Referenční osy Wi‑Fi, Zigbee/Thread a BLE, které se přepočítávají i při přiblížení.
 - Dotyková volba detailu, pauza, přepínání zesílení a mazání historie.
 - Aktualizace běžícího firmwaru přes USB-UART do neaktivního OTA oddílu.
 - Diagnostika a původní příkazy ESP-SDR přes sériový port.
@@ -61,14 +63,30 @@ Obnovovací frekvence závisí na zpracování a zobrazení; není garantovaná.
 
 | Prvek | Funkce |
 | --- | --- |
-| `PAUSE` / `RUN` | Zastavit / obnovit měření a historii |
-| `ALL` / `40MHz` / `16MHz` | Přepínat panorama a detail |
+| `Pause` / `Run` | Zastavit / obnovit měření a historii |
+| `All band` / `40 MHz` / `16 MHz` | Přepínat panorama a detail |
 | Klepnutí do grafu nebo waterfallu | Otevřít 16MHz detail kolem místa klepnutí |
-| `G 40` / `G 60` / `AGC` | Přepínat ruční index zesílení a automatiku |
-| `MAX ON` / `MAX OFF` | Zapnout / vypnout uchovávání maxim |
-| `CLEAR` | Vymazat historii a maxima |
+| `Gain 40` / `Gain 60` / `Auto gain` | Přepínat ruční index zesílení a automatiku |
+| `Max hold` / `Max off` | Zapnout / vypnout uchovávání maxim |
+| `Clear` | Vymazat historii a maxima |
 
 Nejnovější řádek waterfallu je nahoře. `PEAK` je nejsilnější bod aktuální křivky; nejde automaticky o konkrétní Wi-Fi kanál. Nastavení ani historie se neukládají přes restart.
+
+### Referenční kanály na ose X
+
+Pod frekvenční stupnicí jsou tři nezávislé řádky. Značky jsou přesně na **středech kanálů**, nikoli na okrajích jejich obsazeného pásma. Nejde o automatické rozpoznání zachyceného protokolu.
+
+| Řádek | Značky a střední frekvence |
+| --- | --- |
+| Modrý `Wi-Fi` | Kanály 1–13: `2407 + 5 × kanál` MHz; zvýrazněné jsou 1, 6 a 11. `14J` je speciální kanál 14, 2484 MHz, spojovaný s Japonskem |
+| Zelený `ZB` | Zigbee / Thread / IEEE 802.15.4: kanály 11–26, `2405 + 5 × (kanál − 11)` MHz |
+| Fialový `BLE` | Hlavní advertising kanály 37 / 38 / 39 na 2402 / 2426 / 2480 MHz |
+
+Při přiblížení se zobrazí pouze středy uvnitř aktuálního výřezu. Pro Wi‑Fi, Bluetooth a IEEE 802.15.4 se používají rozdílná čísla kanálů, proto mají samostatné řádky. Popisek kanálu 14 není doporučením jeho použití k vysílání.
+
+Podklady: [tabulka Wi‑Fi kanálů Cisco](https://www.cisco.com/en/US/docs/wireless/access_point/350/configuration/guide/ap350axb_ps458_TSD_Products_Configuration_Guide_Chapter.html), [Bluetooth Core, Link Layer](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html) a [NXP UM11801, IEEE 802.15.4](https://www.nxp.com/docs/en/user-manual/UM11801.pdf).
+
+Písmo má 16 úrovní vyhlazení a vykresluje se po řádcích bez velkého framebufferu. Zdroj písma, licence a postup regenerace jsou v [assets/fonts](assets/fonts/README.md); běžné sestavení používá hotová rastrová data a nepotřebuje fontový server ani TTF parser.
 
 ## Hotový firmware a první instalace
 
@@ -173,6 +191,7 @@ UART: **2 000 000 baud, 8N1**, příkazy zakončené `\n`. Port smí ovládat pr
 | `INFO`, `CAPS`, `VERSION?` | Identita, schopnosti a verze ESP-SDR |
 | `STATUS` | Průchody, chyby příjmu, stav dotyku, volná heap, uptime |
 | `PAUSE`, `RUN` | Pozastavit / obnovit lokální měření |
+| `VIEW režim střed_MHz` | Nastavit panorama (0), detail 40 MHz (1) nebo 16 MHz (2), např. `VIEW 2 2442`; střed 2408–2476 MHz |
 | `LCDTEST`, `LCDGUI` | Barevný test 1–6 / návrat ke spektru |
 | `SCREEN` | Hlavička a binární RGB888 obraz 480 × 320; nevypisovat do textového terminálu |
 | `TOUCHRAW`, `LCDID` | Pomocná diagnostika; LCDID nemusí být na tomto panelu čitelné |
@@ -220,4 +239,4 @@ Základ tvoří [ESPARGOS/esp-sdr](https://github.com/ESPARGOS/esp-sdr), revize 
 
 Úpravy a převzatý ESP-SDR kód jsou pod **GPL-3.0-or-later**, viz [LICENSE](LICENSE). Při distribuci upravených obrazů zpřístupni také odpovídající zdroje podle této licence.
 
-Licence závislostí zůstávají zachované: ESP-DSP (Apache-2.0), LovyanGFX (BSD), font Adafruit (BSD, [text licence](main/espd_font.LICENSE)). Revize a odkazy jsou v [THIRD_PARTY.md](THIRD_PARTY.md). Poděkování patří ESPARGOS, Espressif, autorům LovyanGFX a LaskaKit za RF backend, SDK/DSP, grafickou knihovnu a dokumentaci hardwaru.
+Licence závislostí zůstávají zachované: ESP-DSP (Apache-2.0), LovyanGFX (BSD), Inter a jeho rastrová data ESPD Sans ([SIL OFL 1.1](assets/fonts/OFL.txt)). Revize a odkazy jsou v [THIRD_PARTY.md](THIRD_PARTY.md). Poděkování patří ESPARGOS, Espressif, autorům LovyanGFX a Inter a LaskaKit za RF backend, SDK/DSP, grafickou knihovnu, písmo a dokumentaci hardwaru.

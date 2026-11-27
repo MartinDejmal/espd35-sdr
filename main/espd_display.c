@@ -4,7 +4,7 @@
  */
 #include "espd_display.h"
 #include "espd_lcd.h"
-#include "espd_font.h"
+#include "espd_ui_fonts.h"
 #include "spectrum_fft.h"
 #include "spectrum_dc.h"
 #include "spectrum_math.h"
@@ -27,17 +27,20 @@
 #define H 320
 #define PX 40
 #define PW 432
-#define PY 57
-#define PH 111
-#define WY 196
-#define WH 80
+#define PY 58
+#define PH 94
+#define WY 219
+#define WH 52
 #define NFFT 512
-#define BG 0x080f1c
-#define GRID 0x203048
-#define MUTED 0x8194ae
-#define WHITE 0xeaf3ff
-#define CYAN 0x27e5d0
-#define AMBER 0xffbd59
+#define BG 0x0b1321
+#define GRID 0x203149
+#define MUTED 0x8598b2
+#define WHITE 0xf2f6fc
+#define CYAN 0x43dfc4
+#define AMBER 0xf5c56c
+#define WIFI 0x8ab9ff
+#define ZIGBEE 0xa2d697
+#define BLE 0xd3a4f4
 static i2c_master_bus_handle_t touch_bus;
 static i2c_master_dev_handle_t touch_dev;
 static uint8_t txrow[W*3] __attribute__((aligned(4)));
@@ -55,83 +58,177 @@ static unsigned high_mhz(void) { return view ? center+(view==1?20:8) : 2484; }
 
 static void cmd(uint8_t c,const uint8_t *p,int n) { espd_lcd_cmd(c,p,n); }
 static void lcd_init(void) { espd_lcd_init(); }
-static void text(int y,int x,int top,const char *s,int scale,uint32_t color) {
-    int glyph_row=(y-top)/scale;
-    if(y<top || glyph_row>=8) return;
-    for(;*s;s++,x+=6*scale) {
+enum { FONT_TINY, FONT_SMALL, FONT_BODY, FONT_TITLE };
+static int text_width(const char *s,unsigned face) {
+    int width=0;
+    for(;*s;s++) if((unsigned char)*s>=32 && (unsigned char)*s<=126)
+        width+=ui_fonts[face].glyphs[(unsigned char)*s-32].advance;
+    return width;
+}
+static uint32_t blend(uint32_t fg,uint32_t bg,unsigned a) {
+    if(a==15)return fg;
+    unsigned inv=15-a;
+    unsigned r=(((fg>>16)&255)*a+((bg>>16)&255)*inv+7)/15;
+    unsigned g=(((fg>>8)&255)*a+((bg>>8)&255)*inv+7)/15;
+    unsigned b=((fg&255)*a+(bg&255)*inv+7)/15;
+    return (r<<16)|(g<<8)|b;
+}
+static void text(int y,int x,int top,const char *s,unsigned face,uint32_t color) {
+    const ui_font_t *f=&ui_fonts[face];
+    if(y<top || y>=top+f->height)return;
+    for(;*s;s++) {
         unsigned ch=(unsigned char)*s;
-        if(ch>=sizeof(font)/5) continue;
-        for(int j=0;j<5;j++) if(font[ch*5+j] & (1<<glyph_row))
-            for(int k=0;k<scale;k++) {
-                int at=x+j*scale+k;
-                if(at>=0 && at<W) row[at]=color;
-            }
+        if(ch<32 || ch>126)continue;
+        const ui_glyph_t *g=&f->glyphs[ch-32];
+        int gy=y-(top+f->ascent+g->y_offset);
+        if(gy>=0 && gy<g->height) for(int j=0;j<g->width;j++) {
+            int at=x+g->x_offset+j;
+            if(at<0 || at>=W)continue;
+            unsigned k=gy*g->width+j;
+            uint8_t packed=f->pixels[g->offset+(k>>1)];
+            unsigned alpha=(k&1)?(packed&15):(packed>>4);
+            if(alpha)row[at]=blend(color,row[at],alpha);
+        }
+        x+=g->advance;
     }
 }
+static void text_center(int y,int cx,int top,const char *s,unsigned face,uint32_t color,int left,int right) {
+    int width=text_width(s,face),x=cx-width/2;
+    if(x<left)x=left;if(x+width>right)x=right-width;
+    text(y,x,top,s,face,color);
+}
+static void rounded_fill(int y,int x,int top,int width,int height,int radius,uint32_t color) {
+    if(y<top || y>=top+height)return;
+    int dy=y<top+radius?top+radius-y:y>=top+height-radius?y-(top+height-radius-1):0;
+    int inset=dy?radius-(int)sqrtf(radius*radius-dy*dy):0;
+    for(int at=x+inset;at<x+width-inset;at++)if(at>=0&&at<W)row[at]=color;
+}
 static uint32_t heat(unsigned v) {
-    if(v<32) return (v*2)<<8 | (12+v*5);
-    if(v<72) return ((v-32)*6)<<8 | (172-(v-32)*3);
-    if(v<112) return ((v-72)*6)<<16 | (240<<8) | 36;
-    return 0xff0000 | ((240-(v-112)*4)<<8) | 24;
+    static const uint8_t stops[]={0,42,83,123,160};
+    static const uint32_t colors[]={0x071526,0x164067,0x16aa9b,0xe9cb62,0xf87568};
+    for(unsigned j=1;j<5;j++)if(v<=stops[j])
+        return blend(colors[j],colors[j-1],(v-stops[j-1])*15/(stops[j]-stops[j-1]));
+    return colors[4];
 }
 static int graph_y(unsigned v) { return PY+PH-1-(v*(PH-1)/160); }
+static int frequency_x(unsigned khz) {
+    unsigned lo=low_mhz()*1000,hi=high_mhz()*1000;
+    if(khz<lo || khz>hi)return -1;
+    return PX+(uint64_t)(khz-lo)*(PW-1)/(hi-lo);
+}
+static bool channel_marker(int y,int top,unsigned khz,const char *name,uint32_t color,bool major) {
+    int x=frequency_x(khz);
+    if(x<0)return false;
+    if(y>=top && y<=top+2) {
+        row[x]=color;
+        if(major && x>PX && x<PX+PW-1){row[x-1]=color;row[x+1]=color;}
+    }
+    text_center(y,x,top+2,name,FONT_TINY,color,PX,PX+PW);
+    return true;
+}
+static void reference_axes(int y) {
+    if(y<170 || y>=216)return;
+    for(int x=PX;x<PX+PW;x++)row[x]=0x0e192a;
+    char name[12];
+    text(y,4,173,"Wi-Fi",FONT_TINY,WIFI);
+    for(unsigned ch=1;ch<=14;ch++) {
+        unsigned mhz=ch==14?2484:2407+5*ch;
+        snprintf(name,sizeof(name),ch==14?"14J":"%u",ch);
+        bool major=ch==1||ch==6||ch==11;
+        channel_marker(y,171,mhz*1000,name,major?0xc1d9ff:WIFI,major);
+    }
+    text(y,4,188,"ZB",FONT_TINY,ZIGBEE);
+    for(unsigned ch=11;ch<=26;ch++) {
+        snprintf(name,sizeof(name),"%u",ch);
+        channel_marker(y,186,(2405+5*(ch-11))*1000,name,ZIGBEE,false);
+    }
+    text(y,4,203,"BLE",FONT_TINY,BLE);
+    unsigned count=0;
+    count+=channel_marker(y,201,2402000,"37",BLE,true);
+    count+=channel_marker(y,201,2426000,"38",BLE,true);
+    count+=channel_marker(y,201,2480000,"39",BLE,true);
+    if(!count)text(y,270,203,"ADV centers outside view",FONT_TINY,0x596c86);
+}
 static void render_row(int y) {
     if(lcd_test) {
         const uint32_t colors[]={0xff0000,0x00ff00,0x0000ff,0xffff00,0xff00ff,0x00ffff};
-        for(int x=0;x<W;x++) row[x]=colors[x/80];
+        for(int x=0;x<W;x++)row[x]=colors[x/80];
         for(int k=0;k<6;k++) {
             char label[8];snprintf(label,sizeof(label),"%d",k+1);
-            text(y,k*80+28,145,label,4,0x101010);
+            text_center(y,k*80+40,145,label,FONT_TITLE,0x101010,0,W);
         }
         return;
     }
-    for(int x=0;x<W;x++) row[x]=BG;
+    for(int x=0;x<W;x++)row[x]=BG;
     char buf[80];
-    text(y,12,9,"ESPD / RF SPECTRUM",2,WHITE);
-    text(y,340,13,paused?"PAUSED":"2.4 GHz",1,paused?AMBER:CYAN);
-    snprintf(buf,sizeof(buf),"%u-%u MHz  %s  512 FFT",low_mhz(),high_mhz(),view?"DETAIL":"PANORAMA");
-    text(y,12,35,buf,1,MUTED);
+    // Compact spectrum icon, a clear title and a separate live-state badge.
+    const int bars[]={7,15,21,11};
+    for(int j=0;j<4;j++)if(y>=28-bars[j]&&y<28)
+        for(int x=12+j*5;x<15+j*5;x++)row[x]=CYAN;
+    text(y,38,1,"RF Spectrum",FONT_TITLE,WHITE);
+    rounded_fill(y,398,8,70,22,7,paused?0x3b2d1b:0x12362e);
+    text_center(y,433,10,paused?"Paused":"Live",FONT_BODY,paused?AMBER:CYAN,400,466);
+    snprintf(buf,sizeof(buf),"%u - %u MHz  /  %s",low_mhz(),high_mhz(),view?"Detail":"Panorama");
+    text(y,12,30,buf,FONT_SMALL,MUTED);
+    text(y,424,33,"2.4 GHz",FONT_TINY,MUTED);
+    text(y,4,43,"dBFS",FONT_TINY,MUTED);
     if(y>=PY && y<PY+PH) {
-        int level=PY+PH-1-y;
-        if(level % ((PH-1)/4)==0) for(int x=PX;x<PX+PW;x++) row[x]=GRID;
-        for(int j=0;j<=6;j++) row[PX+j*(PW-1)/6]=GRID;
+        for(int x=PX;x<PX+PW;x++)row[x]=0x0a1525;
+        for(int k=0;k<=4;k++)if(y==PY+k*(PH-1)/4)
+            for(int x=PX;x<PX+PW;x++)row[x]=GRID;
+        unsigned step=view==2?2:view==1?5:10;
+        for(unsigned f=((low_mhz()+step-1)/step)*step;f<=high_mhz();f+=step) {
+            int x=frequency_x(f*1000);if(x>=0)row[x]=0x14273c;
+        }
+        const unsigned main_wifi[]={2412,2437,2462};
+        if((y-PY)%6<2)for(unsigned j=0;j<3;j++) {
+            int x=frequency_x(main_wifi[j]*1000);if(x>=0)row[x]=0x314665;
+        }
         for(int x=0;x<PW;x++) {
             int yy=graph_y(trace[x]);
-            if(y>=yy) row[PX+x]=0x0b2f3b;
-            if(hold && abs(y-graph_y(peaks[x]))<=0) row[PX+x]=AMBER;
-            int prev=x?graph_y(trace[x-1]):yy;
-            if(y>=((yy<prev)?yy:prev) && y<=((yy>prev)?yy:prev)) row[PX+x]=CYAN;
+            if(y>=yy)row[PX+x]=0x10313d;
+            int old=x?graph_y(peaks[x-1]):graph_y(peaks[x]);
+            int now=graph_y(peaks[x]);
+            if(hold && y>=(now<old?now:old) && y<=(now>old?now:old))row[PX+x]=AMBER;
+            old=x?graph_y(trace[x-1]):yy;
+            if(y>=(yy<old?yy:old) && y<=(yy>old?yy:old))row[PX+x]=CYAN;
         }
     }
     for(int k=0;k<=4;k++) {
         snprintf(buf,sizeof(buf),"%d",-k*20);
-        text(y,5,PY+k*(PH-1)/4-3,buf,1,MUTED);
+        text(y,PX-7-text_width(buf,FONT_TINY),PY+k*(PH-1)/4-6,buf,FONT_TINY,MUTED);
     }
-    text(y,5,44,"dBFS",1,MUTED);
-    for(int k=0;k<=4;k++) {
-        snprintf(buf,sizeof(buf),"%u",low_mhz()+(high_mhz()-low_mhz())*k/4);
-        text(y,PX+k*(PW-25)/4,176,buf,1,MUTED);
+    text(y,4,155,"MHz",FONT_TINY,MUTED);
+    unsigned step=view==2?2:view==1?5:10;
+    for(unsigned f=((low_mhz()+step-1)/step)*step;f<=high_mhz();f+=step) {
+        int x=frequency_x(f*1000);
+        if(y>=153 && y<=155 && x>=0)row[x]=0x526984;
+        snprintf(buf,sizeof(buf),"%u",f);
+        text_center(y,x,155,buf,FONT_TINY,MUTED,PX,PX+PW);
     }
+    reference_axes(y);
     if(y>=WY && y<WY+WH) {
         unsigned age=y-WY;
         if(age<history_count) {
             unsigned h=(history_head+WH-1-age)%WH;
-            for(int x=0;x<PW;x++) row[PX+x]=heat(history[h*PW+x]);
-        }
+            for(int x=0;x<PW;x++)row[PX+x]=heat(history[h*PW+x]);
+        } else for(int x=0;x<PW;x++)row[PX+x]=0x0a1525;
     }
-    text(y,4,202,"W",1,MUTED); text(y,4,213,"F",1,MUTED);
-    const char *buttons[5]={paused?"RUN":"PAUSE",view==0?"ALL":view==1?"40MHz":"16MHz",NULL,hold?"MAX ON":"MAX OFF","CLEAR"};
-    char gainbuf[12]; snprintf(gainbuf,sizeof(gainbuf),gain<0?"AGC":"G %d",gain); buttons[2]=gainbuf;
-    if(y>=285 && y<315) for(int b=0;b<5;b++) {
-        for(int x=b*96+3;x<b*96+93;x++) row[x]=(b==0&&paused)?0x503924:0x17263b;
-        text(y,b*96+11,296,buttons[b],1,(b==3&&hold)?AMBER:WHITE);
-    }
+    text(y,4,WY+3,"WF",FONT_TINY,MUTED);
     unsigned best=0;
-    for(unsigned x=1;x<PW;x++) if(trace[x]>trace[best]) best=x;
-    snprintf(buf,sizeof(buf),"PEAK %u.%uMHz %d dBFS  %.1f/s  SNAPSHOTS / GAPS",
-        low_mhz()+(high_mhz()-low_mhz())*best/(PW-1),
-        ((high_mhz()-low_mhz())*best*10/(PW-1))%10,(int)trace[best]/2-80,fps);
-    text(y,12,278,buf,1,MUTED);
+    for(unsigned x=1;x<PW;x++)if(trace[x]>trace[best])best=x;
+    unsigned peak_tenths=low_mhz()*10+(high_mhz()-low_mhz())*best*10/(PW-1);
+    snprintf(buf,sizeof(buf),"Peak %u.%u MHz   %d dBFS",peak_tenths/10,peak_tenths%10,(int)trace[best]/2-80);
+    text(y,12,273,buf,FONT_SMALL,MUTED);
+    snprintf(buf,sizeof(buf),"%.1f/s  |  snapshots",fps);
+    text(y,468-text_width(buf,FONT_SMALL),273,buf,FONT_SMALL,0x627b96);
+    const char *buttons[5]={paused?"Run":"Pause",view==0?"All band":view==1?"40 MHz":"16 MHz",NULL,hold?"Max hold":"Max off","Clear"};
+    char gainbuf[16];snprintf(gainbuf,sizeof(gainbuf),gain<0?"Auto gain":"Gain %d",gain);buttons[2]=gainbuf;
+    for(int b=0;b<5;b++) {
+        uint32_t background=b==0&&paused?0x3b2d1b:b==3&&hold?0x30291e:0x16243a;
+        rounded_fill(y,b*96+4,290,88,27,6,background);
+        text_center(y,b*96+48,294,buttons[b],FONT_BODY,b==3&&hold?AMBER:WHITE,b*96+7,b*96+89);
+    }
 }
 static void display(void) {
     for(int y=0;y<H;y++) {
@@ -169,7 +266,7 @@ static void touch(void) {
     int x=479-rawy,y=rawx;
     last_touch_x=x;last_touch_y=y;
     if(x<0||x>=W||y<0||y>=H) return;
-    if(y>=285) {
+    if(y>=290) {
         switch(x/96) {
         case 0: paused=!paused;break;
         case 1: view=(view+1)%3;clear_history();break;
@@ -178,7 +275,7 @@ static void touch(void) {
         case 4: clear_history();break;
         }
     } else if(y>=PY && y<WY+WH && x>=PX && x<PX+PW) {
-        center=low_mhz()+(high_mhz()-low_mhz())*(x-PX)/(PW-1);
+        center=low_mhz()+((high_mhz()-low_mhz())*(x-PX)+(PW-1)/2)/(PW-1);
         if(center<2408)center=2408;if(center>2476)center=2476;
         view=2;clear_history();
     }
@@ -268,9 +365,12 @@ void espd_run(spectrum_acquire_fn acquire,void(*radio)(unsigned,int,unsigned),vo
         char line[128];
         int got=burst_serial_poll_line(line,sizeof(line));
         if(got==1) {
-            unsigned update_length,update_crc;char extra;
+            unsigned update_length,update_crc,ui_view,ui_center;char extra;
             if(sscanf(line,"UPDATE %u %x %c",&update_length,&update_crc,&extra)==2) {
                 update_firmware(update_length,update_crc);
+            } else if(sscanf(line,"VIEW %u %u %c",&ui_view,&ui_center,&extra)==2 &&
+                      ui_view<3 && ui_center>=2408 && ui_center<=2476) {
+                view=ui_view;center=ui_center;clear_history();respond("OK\n");
             } else if(!strcmp(line,"LCDTEST")) {lcd_test=true;paused=true;respond("OK\n");
             } else if(!strcmp(line,"LCDGUI")) {lcd_test=false;paused=false;respond("OK\n");
             } else if(!strncmp(line,"LCDCMD ",7)) {

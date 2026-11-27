@@ -1,0 +1,2 @@
+# Optional, only for regenerating main/espd_ui_fonts.h.
+Pillow==13.0.0
