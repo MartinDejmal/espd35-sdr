@@ -10,3 +10,10 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+
+# CAD, meshes and slicer projects.
+*.sc binary
+*.stl binary
+*.3mf binary
+*.bgcode binary
+*.gcode binary

@@ -1,0 +1,150 @@
+{
+  "hardware": "LaskaKit ESPD-3.5 rev1.0 / ESP32-WROOM-32E",
+  "assembled_size_mm": [
+    105,
+    61,
+    19
+  ],
+  "physical_fit_tested": false,
+  "mesh_checks": {
+    "predni-ramecek.stl": {
+      "triangles": 47072,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "volume_mm3": 11119.75476535591,
+      "bbox": {
+        "min": [
+          -52.5,
+          -30.5,
+          -2.503552920529728e-14
+        ],
+        "max": [
+          52.5,
+          30.5,
+          10.5
+        ]
+      }
+    },
+    "zadni-vicko.stl": {
+      "triangles": 94962,
+      "non_manifold_edges": 0,
+      "degenerate_triangles": 0,
+      "volume_mm3": 20417.89145741251,
+      "bbox": {
+        "min": [
+          -52.5,
+          -30.5,
+          -1.7763568394002505e-14
+        ],
+        "max": [
+          52.5,
+          30.5,
+          10.729999542236328
+        ]
+      }
+    }
+  },
+  "parameter_check": {
+    "errors": [],
+    "measure": {
+      "bodies": [
+        {
+          "bbox": {
+            "max": [
+              52.7,
+              30.7,
+              10.5
+            ],
+            "min": [
+              -52.70000000000001,
+              -30.7,
+              -1.4921397450962066e-13
+            ]
+          },
+          "closed": true,
+          "faces": 98,
+          "name": "Front",
+          "volume_mm3": 12042.596679192377
+        },
+        {
+          "bbox": {
+            "max": [
+              52.7,
+              30.70000000000001,
+              20.000000000000007
+            ],
+            "min": [
+              -52.7,
+              -30.7,
+              8.269999999999998
+            ]
+          },
+          "closed": true,
+          "faces": 117,
+          "name": "Rear",
+          "volume_mm3": 22996.13647766778
+        }
+      ],
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 35038.73315686016
+      }
+    },
+    "parameter_errors": [],
+    "recomputed": 49,
+    "restored": true,
+    "set": {
+      "case_depth": "20 mm",
+      "wall": "2.6 mm"
+    },
+    "values": {
+      "case_depth": 20.0,
+      "wall": 2.6
+    },
+    "warnings": []
+  },
+  "reference_interference": [
+    {
+      "boolean_ms": 2782.746,
+      "budget_exceeded": false,
+      "budget_s": 45.0,
+      "checked": 204,
+      "count": 0,
+      "interferences": [],
+      "ms": 4709.044,
+      "pairs_candidate": 404,
+      "pairs_cleared": 401,
+      "pairs_excluded": 290,
+      "pairs_intersected": 3,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [
+        {
+          "a": "Rear",
+          "b": "Board",
+          "boolean_ms": 1347.009,
+          "ms": 1347.02,
+          "tessellate_ms": 0.0
+        },
+        {
+          "a": "Front",
+          "b": "Board",
+          "boolean_ms": 1324.463,
+          "ms": 1324.466,
+          "tessellate_ms": 0.0
+        },
+        {
+          "a": "Front",
+          "b": "Rear",
+          "boolean_ms": 111.275,
+          "ms": 111.277,
+          "tessellate_ms": 0.0
+        }
+      ],
+      "tessellate_ms": 0.0,
+      "threads": 3,
+      "truncated": false,
+      "unchecked": []
+    }
+  ]
+}

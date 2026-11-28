@@ -1,0 +1,17 @@
+{
+  "hardware": "LaskaKit ESPD-3.5 rev.1.0 / ESP32-WROOM-32E",
+  "slicer": "PrusaSlicer 3.0.0-alpha12",
+  "printer": "Prusa CORE One & One+ 0.4 HF",
+  "material": "Alzament Basic PLA@COREONE HF0.4@COREONE 0.4",
+  "layer_height_mm": 0.2,
+  "perimeters": 4,
+  "top_solid_layers": 6,
+  "bottom_solid_layers": 6,
+  "infill_percent": 20,
+  "supports": false,
+  "estimated_normal_seconds": 3812,
+  "filament_g": 39.56,
+  "gcode_format": "ASCII text",
+  "physical_fit_verified": false,
+  "final_gui_preview_verified": false
+}

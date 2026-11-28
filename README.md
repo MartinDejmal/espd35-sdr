@@ -97,6 +97,18 @@ Písmo má 16 úrovní vyhlazení a vykresluje se po řádcích bez velkého fra
 
 </details>
 
+## Krabička pro 3D tisk
+
+Pro **ESPD-3.5 rev. 1.0 s ESP32-WROOM-32E** je připravená dvoudílná krabička **105 × 61 × 19 mm** s otvory pro USB, microSD a tlačítka. Spojení: **4× M2 × 14 mm**. [Kompletní návod, modely a sestavení](hardware/enclosure-rev1/README.md).
+
+![Krabička – CAD náhled obou dílů](hardware/enclosure-rev1/images/preview-inside.png)
+
+- [PrusaSlicer 3MF](hardware/enclosure-rev1/slicer/ESPD35-AlzamentPLA-0.20-COREOne.3mf): **CORE One, HF tryska 0,4 mm, Alzament Basic PLA, vrstva 0,2 mm**, 4 perimetry, 20 % výplň, bez podpor.
+- [Hotový G-code](hardware/enclosure-rev1/slicer/ESPD35-AlzamentPLA-0.20-COREOne.gcode): pouze pro tuto konfiguraci tiskárny; odhad **1 h 4 min / 39,6 g PLA**.
+- [Geometrický 3MF](hardware/enclosure-rev1/print/espd35-rev1-print.3mf), [STL](hardware/enclosure-rev1/print/), [STEP a parametrický SolidCraft](hardware/enclosure-rev1/cad/).
+
+Návrh je geometricky zkontrolovaný proti modelu výrobce. **Zkušební výtisk a fyzické usazení zatím nejsou ověřené**; reálná fotografie bude doplněna po vytištění. Slicování proběhlo v PrusaSliceru **3.0.0-alpha12**; podrobnosti a stav kontroly jsou v návodu.
+
 ## Hotový firmware a první instalace
 
 Připravené obrazy jsou ve složce [firmware](firmware/):
@@ -241,6 +253,7 @@ Při aktualizaci rozhraní byly navíc na běžící desce ověřeny polohy 13 r
 - `components/` — připnuté submoduly ESP-DSP a LovyanGFX.
 - `tools/serial_update.py` — aktualizace; `tools/package_espd.py` — balení obrazů.
 - `firmware/`, `validation/` — binární obrazy a výsledek testu na desce.
+- `hardware/enclosure-rev1/` — krabička, parametrické CAD zdroje, tiskové soubory a návod.
 
 V repozitáři zůstávají i pomocné zdroje a dokumentace upstreamu pro jiné ESP32 čipy. **Neznamená to jejich podporu v této aplikaci**; výchozí sestavení a pinout jsou pouze pro výše uvedený hardware.
 

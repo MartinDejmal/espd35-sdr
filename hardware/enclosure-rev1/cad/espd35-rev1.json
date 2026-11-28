@@ -1,0 +1,1496 @@
+[
+  {
+    "command": "file.new",
+    "params": {
+      "name": "ESPD35 rev1 - two piece enclosure"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "board_L",
+      "expression": 99,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "board_W",
+      "expression": 55,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "board_T",
+      "expression": 1.57,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "board_clearance",
+      "expression": 0.6,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "wall",
+      "expression": 2.4,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "corner_R",
+      "expression": 4,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "bezel_h",
+      "expression": 9,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "case_depth",
+      "expression": 19,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pcb_z",
+      "expression": 6.7,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "post_R",
+      "expression": 2.4,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pilot_d",
+      "expression": 1.7,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pilot_depth",
+      "expression": 4.2,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "screw_clear_d",
+      "expression": 2.4,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "head_d",
+      "expression": 4.4,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "head_depth",
+      "expression": 2.2,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pitch_X",
+      "expression": 94,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pitch_Y",
+      "expression": 50,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "window_L",
+      "expression": 75,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "window_W",
+      "expression": 51.11,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "window_from_left",
+      "expression": 49.458859375,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "window_y",
+      "expression": 0.0365529785156,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "window_R",
+      "expression": 1,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "edge_chamfer",
+      "expression": 0.5,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "window_chamfer",
+      "expression": 0.4,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_x",
+      "expression": 15,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_L",
+      "expression": 8,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_T",
+      "expression": 1.2,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_H",
+      "expression": 2,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_z",
+      "expression": 8.5,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "fit_gap",
+      "expression": 0.25,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "usb_y",
+      "expression": 5.7658,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "usb_h",
+      "expression": 8,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "usb_w",
+      "expression": 14,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "reset_y",
+      "expression": 18.4153,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "power_from_left",
+      "expression": 72.7164,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "button_w",
+      "expression": 8,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "button_h",
+      "expression": 5,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sd_from_left",
+      "expression": 13.88693369140625,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sd_w",
+      "expression": 14.5,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sd_h",
+      "expression": 4.5,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "vent_L",
+      "expression": 24,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "vent_W",
+      "expression": 2,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "vent_R",
+      "expression": 0.7,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "outer_L",
+      "expression": "board_L + 2*(board_clearance+wall)",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "outer_W",
+      "expression": "board_W + 2*(board_clearance+wall)",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "inner_L",
+      "expression": "board_L + 2*board_clearance",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "inner_W",
+      "expression": "board_W + 2*board_clearance",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "pcb_back",
+      "expression": "pcb_z + board_T",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "window_x",
+      "expression": "window_from_left - board_L/2",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "usb_z",
+      "expression": "pcb_z + 2.716578",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "button_z",
+      "expression": "pcb_z + 2.53",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sd_x",
+      "expression": "sd_from_left-board_L/2",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sd_z",
+      "expression": "pcb_z+3.1325",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "power_x",
+      "expression": "power_from_left-board_L/2",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tab_inner",
+      "expression": "inner_W/2 - 0.5",
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "outer_L",
+      "width": "outer_W",
+      "height": "bezel_h",
+      "center": [
+        0,
+        0,
+        "bezel_h/2"
+      ],
+      "operation": "new",
+      "name": "Front blank",
+      "body_name": "Front"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "body": "Front",
+      "edges": [
+        [
+          -52.5,
+          -30.5,
+          4.5
+        ],
+        [
+          -52.5,
+          30.5,
+          4.5
+        ],
+        [
+          52.5,
+          -30.5,
+          4.5
+        ],
+        [
+          52.5,
+          30.5,
+          4.5
+        ]
+      ],
+      "radius": "corner_R",
+      "name": "Front rounded corners"
+    }
+  },
+  {
+    "command": "solid.shell",
+    "params": {
+      "body": "Front",
+      "faces": [
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "thickness": "wall",
+      "name": "Front open shell"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "outer_L",
+      "width": "outer_W",
+      "height": "case_depth-bezel_h",
+      "center": [
+        0,
+        0,
+        "(bezel_h+case_depth)/2"
+      ],
+      "operation": "new",
+      "name": "Rear blank",
+      "body_name": "Rear"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "body": "Rear",
+      "edges": [
+        [
+          -52.5,
+          -30.5,
+          14
+        ],
+        [
+          -52.5,
+          30.5,
+          14
+        ],
+        [
+          52.5,
+          -30.5,
+          14
+        ],
+        [
+          52.5,
+          30.5,
+          14
+        ]
+      ],
+      "radius": "corner_R",
+      "name": "Rear rounded corners"
+    }
+  },
+  {
+    "command": "solid.shell",
+    "params": {
+      "body": "Rear",
+      "faces": [
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "thickness": "wall",
+      "name": "Rear open shell"
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "front_post_R",
+      "expression": 2.1,
+      "unit": "mm",
+      "comment": "Smaller front supports clear the offset LCD glass on the left"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "window_L",
+      "width": "window_W",
+      "height": "wall+0.2",
+      "corner": [
+        "window_x-window_L/2",
+        "window_y-window_W/2",
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front"
+      ],
+      "name": "Display clear aperture"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "body": "Front",
+      "edges": [
+        [
+          -37.541140625,
+          -25.5184470214844,
+          1.2
+        ],
+        [
+          -37.541140625,
+          25.5915529785156,
+          1.2
+        ],
+        [
+          37.458859375,
+          -25.5184470214844,
+          1.2
+        ],
+        [
+          37.458859375,
+          25.5915529785156,
+          1.2
+        ]
+      ],
+      "radius": "window_R",
+      "name": "Display aperture corners"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "front_post_R",
+      "height": "pcb_z-wall",
+      "base": [
+        "1*pitch_X/2",
+        "1*pitch_Y/2",
+        "wall"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front PCB support 1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "post_R",
+      "height": "case_depth-wall-pcb_back",
+      "base": [
+        "1*pitch_X/2",
+        "1*pitch_Y/2",
+        "pcb_back"
+      ],
+      "operation": "join",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear compression support 1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "front_post_R",
+      "height": "pcb_z-wall",
+      "base": [
+        "-1*pitch_X/2",
+        "1*pitch_Y/2",
+        "wall"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front PCB support 2"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "post_R",
+      "height": "case_depth-wall-pcb_back",
+      "base": [
+        "-1*pitch_X/2",
+        "1*pitch_Y/2",
+        "pcb_back"
+      ],
+      "operation": "join",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear compression support 2"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "front_post_R",
+      "height": "pcb_z-wall",
+      "base": [
+        "-1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "wall"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front PCB support 3"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "post_R",
+      "height": "case_depth-wall-pcb_back",
+      "base": [
+        "-1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "pcb_back"
+      ],
+      "operation": "join",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear compression support 3"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "front_post_R",
+      "height": "pcb_z-wall",
+      "base": [
+        "1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "wall"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front PCB support 4"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "radius": "post_R",
+      "height": "case_depth-wall-pcb_back",
+      "base": [
+        "1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "pcb_back"
+      ],
+      "operation": "join",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear compression support 4"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L",
+      "width": "tab_T",
+      "height": "tab_H",
+      "corner": [
+        "-1*tab_x-tab_L/2",
+        "-tab_inner-tab_T",
+        "tab_z"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front alignment tab -1 -1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L",
+      "width": "tab_T",
+      "height": "tab_H",
+      "corner": [
+        "-1*tab_x-tab_L/2",
+        "tab_inner",
+        "tab_z"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front alignment tab -1 1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L",
+      "width": "tab_T",
+      "height": "tab_H",
+      "corner": [
+        "1*tab_x-tab_L/2",
+        "-tab_inner-tab_T",
+        "tab_z"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front alignment tab 1 -1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L",
+      "width": "tab_T",
+      "height": "tab_H",
+      "corner": [
+        "1*tab_x-tab_L/2",
+        "tab_inner",
+        "tab_z"
+      ],
+      "operation": "join",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front alignment tab 1 1"
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "pilot_d",
+      "height": "pilot_depth+0.1",
+      "base": [
+        "1*pitch_X/2",
+        "1*pitch_Y/2",
+        "pcb_z-pilot_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front M2 pilot 1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "screw_clear_d",
+      "height": "case_depth-pcb_back+0.2",
+      "base": [
+        "1*pitch_X/2",
+        "1*pitch_Y/2",
+        "pcb_back-0.1"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 clearance 1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "head_d",
+      "height": "head_depth+0.1",
+      "base": [
+        "1*pitch_X/2",
+        "1*pitch_Y/2",
+        "case_depth-head_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 head recess 1"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "pilot_d",
+      "height": "pilot_depth+0.1",
+      "base": [
+        "-1*pitch_X/2",
+        "1*pitch_Y/2",
+        "pcb_z-pilot_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front M2 pilot 2"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "screw_clear_d",
+      "height": "case_depth-pcb_back+0.2",
+      "base": [
+        "-1*pitch_X/2",
+        "1*pitch_Y/2",
+        "pcb_back-0.1"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 clearance 2"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "head_d",
+      "height": "head_depth+0.1",
+      "base": [
+        "-1*pitch_X/2",
+        "1*pitch_Y/2",
+        "case_depth-head_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 head recess 2"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "pilot_d",
+      "height": "pilot_depth+0.1",
+      "base": [
+        "-1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "pcb_z-pilot_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front M2 pilot 3"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "screw_clear_d",
+      "height": "case_depth-pcb_back+0.2",
+      "base": [
+        "-1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "pcb_back-0.1"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 clearance 3"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "head_d",
+      "height": "head_depth+0.1",
+      "base": [
+        "-1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "case_depth-head_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 head recess 3"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "pilot_d",
+      "height": "pilot_depth+0.1",
+      "base": [
+        "1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "pcb_z-pilot_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front"
+      ],
+      "name": "Front M2 pilot 4"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "screw_clear_d",
+      "height": "case_depth-pcb_back+0.2",
+      "base": [
+        "1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "pcb_back-0.1"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 clearance 4"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": "head_d",
+      "height": "head_depth+0.1",
+      "base": [
+        "1*pitch_X/2",
+        "-1*pitch_Y/2",
+        "case_depth-head_depth"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear M2 head recess 4"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L+2*fit_gap",
+      "width": "tab_T+2*fit_gap",
+      "height": "tab_z+tab_H+fit_gap-bezel_h+0.05",
+      "corner": [
+        "-1*tab_x-tab_L/2-fit_gap",
+        "-tab_inner-tab_T-fit_gap",
+        "bezel_h-0.05"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear registration socket -1 -1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L+2*fit_gap",
+      "width": "tab_T+2*fit_gap",
+      "height": "tab_z+tab_H+fit_gap-bezel_h+0.05",
+      "corner": [
+        "-1*tab_x-tab_L/2-fit_gap",
+        "tab_inner-fit_gap",
+        "bezel_h-0.05"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear registration socket -1 1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L+2*fit_gap",
+      "width": "tab_T+2*fit_gap",
+      "height": "tab_z+tab_H+fit_gap-bezel_h+0.05",
+      "corner": [
+        "1*tab_x-tab_L/2-fit_gap",
+        "-tab_inner-tab_T-fit_gap",
+        "bezel_h-0.05"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear registration socket 1 -1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "tab_L+2*fit_gap",
+      "width": "tab_T+2*fit_gap",
+      "height": "tab_z+tab_H+fit_gap-bezel_h+0.05",
+      "corner": [
+        "1*tab_x-tab_L/2-fit_gap",
+        "tab_inner-fit_gap",
+        "bezel_h-0.05"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear registration socket 1 1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "wall+2",
+      "width": "usb_w",
+      "height": "usb_h",
+      "center": [
+        "-outer_L/2+wall/2",
+        "usb_y",
+        "usb_z"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front",
+        "Rear"
+      ],
+      "name": "USB C"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "wall+2",
+      "width": "button_w",
+      "height": "button_h",
+      "center": [
+        "-outer_L/2+wall/2",
+        "reset_y",
+        "button_z"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front",
+        "Rear"
+      ],
+      "name": "RESET access"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "button_w",
+      "width": "wall+2",
+      "height": "button_h",
+      "center": [
+        "power_x",
+        "outer_W/2-wall/2",
+        "button_z"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front",
+        "Rear"
+      ],
+      "name": "Power access"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "sd_w",
+      "width": "wall+4",
+      "height": "sd_h",
+      "center": [
+        "sd_x",
+        "outer_W/2-wall/2",
+        "sd_z"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Front",
+        "Rear"
+      ],
+      "name": "microSD access"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "vent_L",
+      "width": "vent_W",
+      "height": "wall+1",
+      "center": [
+        0,
+        -10,
+        "case_depth-wall/2"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear ventilation 1"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "vent_L",
+      "width": "vent_W",
+      "height": "wall+1",
+      "center": [
+        0,
+        -5,
+        "case_depth-wall/2"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear ventilation 2"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "vent_L",
+      "width": "vent_W",
+      "height": "wall+1",
+      "center": [
+        0,
+        0,
+        "case_depth-wall/2"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear ventilation 3"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "vent_L",
+      "width": "vent_W",
+      "height": "wall+1",
+      "center": [
+        0,
+        5,
+        "case_depth-wall/2"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear ventilation 4"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "vent_L",
+      "width": "vent_W",
+      "height": "wall+1",
+      "center": [
+        0,
+        10,
+        "case_depth-wall/2"
+      ],
+      "operation": "cut",
+      "targets": [
+        "Rear"
+      ],
+      "name": "Rear ventilation 5"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "body": "Rear",
+      "edges": [
+        [
+          -12,
+          -11,
+          17.8
+        ],
+        [
+          -12,
+          -9,
+          17.8
+        ],
+        [
+          12,
+          -11,
+          17.8
+        ],
+        [
+          12,
+          -9,
+          17.8
+        ],
+        [
+          -12,
+          -6,
+          17.8
+        ],
+        [
+          -12,
+          -4,
+          17.8
+        ],
+        [
+          12,
+          -6,
+          17.8
+        ],
+        [
+          12,
+          -4,
+          17.8
+        ],
+        [
+          -12,
+          -1,
+          17.8
+        ],
+        [
+          -12,
+          1,
+          17.8
+        ],
+        [
+          12,
+          -1,
+          17.8
+        ],
+        [
+          12,
+          1,
+          17.8
+        ],
+        [
+          -12,
+          4,
+          17.8
+        ],
+        [
+          -12,
+          6,
+          17.8
+        ],
+        [
+          12,
+          4,
+          17.8
+        ],
+        [
+          12,
+          6,
+          17.8
+        ],
+        [
+          -12,
+          9,
+          17.8
+        ],
+        [
+          -12,
+          11,
+          17.8
+        ],
+        [
+          12,
+          9,
+          17.8
+        ],
+        [
+          12,
+          11,
+          17.8
+        ]
+      ],
+      "radius": "vent_R",
+      "name": "Rounded ventilation corners"
+    }
+  },
+  {
+    "command": "solid.chamfer",
+    "params": {
+      "body": "Front",
+      "edges": [
+        [
+          0,
+          -30.5,
+          0
+        ]
+      ],
+      "distance": "edge_chamfer",
+      "name": "Front outside comfort edge"
+    }
+  },
+  {
+    "command": "solid.chamfer",
+    "params": {
+      "body": "Rear",
+      "edges": [
+        [
+          0,
+          -30.5,
+          19
+        ]
+      ],
+      "distance": "edge_chamfer",
+      "name": "Rear outside comfort edge"
+    }
+  },
+  {
+    "command": "solid.chamfer",
+    "params": {
+      "body": "Front",
+      "edges": [
+        [
+          37.458859375,
+          0.0365529785156,
+          0
+        ]
+      ],
+      "distance": "window_chamfer",
+      "name": "Display touch approach bevel"
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "Front"
+      ],
+      "color": "#243947",
+      "pbr": {
+        "metallic": 0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.47
+      }
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "Rear"
+      ],
+      "color": "#2d8e88",
+      "pbr": {
+        "metallic": 0,
+        "roughness": 0.55,
+        "dielectric_ior": 1.47
+      }
+    }
+  },
+  {
+    "command": "document.metadata.set",
+    "params": {
+      "values": {
+        "project": "ESPD35 SDR",
+        "revision": "A",
+        "com.codex.espd35": {
+          "board": "LaskaKit ESPD-3.5 rev1.0",
+          "pcb_mm": [
+            99,
+            55,
+            1.57
+          ],
+          "mount_pitch_mm": [
+            94,
+            50
+          ],
+          "fasteners": "4 x M2x14, pilot holes 1.7 mm",
+          "reference_step": "https://github.com/LaskaKit/ESPD-35/blob/main/3D/old/ESPDisplay-IPS-Capacitive.step",
+          "fit": "CAD-reference fit; physical print fit not yet tested"
+        }
+      }
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-rev1.step",
+      "format": "step",
+      "bodies": [
+        "Front",
+        "Rear"
+      ]
+    }
+  },
+  {
+    "command": "body.print_face",
+    "params": {
+      "body": "Front",
+      "point": [
+        0,
+        -29,
+        0
+      ]
+    }
+  },
+  {
+    "command": "body.print_face",
+    "params": {
+      "body": "Rear",
+      "point": [
+        0,
+        -29,
+        19
+      ]
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "predni-ramecek.stl",
+      "format": "stl",
+      "bodies": [
+        "Front"
+      ],
+      "quality": "fine"
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "Rear"
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "angle": "180 deg",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "translate": [
+        0,
+        0,
+        "case_depth"
+      ],
+      "name": "Rear print face down"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "zadni-vicko.stl",
+      "format": "stl",
+      "bodies": [
+        "Rear"
+      ],
+      "quality": "fine"
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "Rear"
+      ],
+      "translate": [
+        0,
+        "outer_W+10",
+        0
+      ],
+      "name": "Separate parts for printing"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-rev1-print.3mf",
+      "format": "3mf",
+      "bodies": [
+        "Front",
+        "Rear"
+      ],
+      "quality": "fine"
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  }
+]
