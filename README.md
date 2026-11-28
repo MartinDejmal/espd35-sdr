@@ -119,6 +119,8 @@ Původní [stojánek se dvěma opěrami](hardware/desktop-stand-15deg/README.md)
 
 ## Hotový firmware a první instalace
 
+Stabilní vydání: **[v1.0.0 – stáhnout firmware](https://github.com/MartinDejmal/espd35-sdr/releases/tag/v1.0.0)**. [Poznámky k vydání a instalaci](docs/releases/v1.0.0.md).
+
 Připravené obrazy jsou ve složce [firmware](firmware/):
 
 | Soubor | Účel |

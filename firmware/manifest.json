@@ -1,4 +1,6 @@
 {
+  "release_version": "1.0.0",
+  "release_tag": "v1.0.0",
   "board": "LaskaKit ESPD-3.5 rev. 1.0",
   "module": "ESP32-WROOM-32E",
   "target": "esp32",
