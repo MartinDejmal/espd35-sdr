@@ -1,0 +1,203 @@
+{
+  "design": "Block dock, version A",
+  "case": "ESPD35 enclosure rev1 hardware / design B",
+  "physical_fit_tested": false,
+  "expected": {
+    "solid_block_volume_mm3": 170400.5153713274,
+    "grooved_volume_mm3": 157086.5405830609,
+    "final_volume_mm3": 155815.7795413881,
+    "lift_mm": 51.92470588274333,
+    "bbox_mm": [
+      112,
+      62,
+      26
+    ],
+    "groove_cross_section_yz": [
+      [
+        8.473536371400323,
+        22.619259607988262
+      ],
+      [
+        7.567669713541502,
+        26.0
+      ],
+      [
+        -13.344909130742177,
+        26.0
+      ],
+      [
+        -11.038165319638857,
+        17.391114896917344
+      ]
+    ],
+    "front_engagement_mm": 3.8215390309173474,
+    "rear_engagement_mm": 8.91257368710868
+  },
+  "mesh": {
+    "triangles": 6776,
+    "non_manifold_edges": 0,
+    "degenerate_triangles": 0,
+    "mesh_volume_mm3": 155816.06081625444,
+    "bbox": {
+      "min": [
+        -56.0,
+        -34.0,
+        0.0
+      ],
+      "max": [
+        56.0,
+        28.0,
+        26.0
+      ]
+    }
+  },
+  "case_interference": {
+    "boolean_ms": 202.311,
+    "budget_exceeded": false,
+    "budget_s": 30.0,
+    "checked": 3,
+    "count": 0,
+    "interferences": [],
+    "ms": 181.79,
+    "pairs_candidate": 3,
+    "pairs_cleared": 0,
+    "pairs_excluded": 0,
+    "pairs_intersected": 3,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "Front",
+        "b": "Rear",
+        "boolean_ms": 134.659,
+        "ms": 134.669,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "BlockStand",
+        "b": "Rear",
+        "boolean_ms": 37.724,
+        "ms": 37.727,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "BlockStand",
+        "b": "Front",
+        "boolean_ms": 29.927,
+        "ms": 29.93,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 3,
+    "truncated": false,
+    "unchecked": []
+  },
+  "access_keepouts": {
+    "display": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 2.806,
+      "pairs_candidate": 0,
+      "pairs_cleared": 0,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    },
+    "usb": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 0.135,
+      "pairs_candidate": 0,
+      "pairs_cleared": 0,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    },
+    "microsd": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 0.17,
+      "pairs_candidate": 0,
+      "pairs_cleared": 0,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    },
+    "power": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 0.149,
+      "pairs_candidate": 0,
+      "pairs_cleared": 0,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    }
+  },
+  "parameter_test": {
+    "set": {
+      "body_W": "114 mm",
+      "fit_gap": "0.7 mm",
+      "tilt": "16 deg"
+    },
+    "errors": [],
+    "parameter_errors": [],
+    "warnings": [],
+    "restored": true,
+    "recomputed": 11
+  },
+  "slicing": {
+    "application": "PrusaSlicer 3.0.0-alpha12",
+    "printer": "Prusa CORE One & One+ 0.4 HF",
+    "material": "Alzament Basic PLA",
+    "layer_height_mm": 0.2,
+    "perimeters": 4,
+    "infill_percent": 20,
+    "supports": false,
+    "normal_time_seconds": 6139,
+    "filament_g": 72.65,
+    "filament_mm": 23970.26,
+    "gui_toolpath_reviewed": false
+  }
+}

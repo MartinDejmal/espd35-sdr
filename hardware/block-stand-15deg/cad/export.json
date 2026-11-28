@@ -1,0 +1,34 @@
+[
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-block-stand.step",
+      "format": "step",
+      "bodies": [
+        "BlockStand"
+      ]
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-block-stand.stl",
+      "format": "stl",
+      "bodies": [
+        "BlockStand"
+      ],
+      "quality": "fine"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-block-stand.3mf",
+      "format": "3mf",
+      "bodies": [
+        "BlockStand"
+      ],
+      "quality": "fine"
+    }
+  }
+]

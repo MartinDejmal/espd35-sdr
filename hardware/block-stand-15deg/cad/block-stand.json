@@ -1,0 +1,441 @@
+[
+  {
+    "command": "file.new",
+    "params": {
+      "name": "ESPD35 block dock 15deg - variant B"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "case_W",
+      "expression": "105 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "case_H",
+      "expression": "61 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "case_T",
+      "expression": "19 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tilt",
+      "expression": "15 deg"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "body_W",
+      "expression": "112 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "body_D",
+      "expression": "62 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "body_H",
+      "expression": "26 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "front_Y",
+      "expression": "28 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rear_Y",
+      "expression": "front_Y-body_D"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "fit_gap",
+      "expression": "0.6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lip_H",
+      "expression": "3.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "floor_y",
+      "expression": "-case_H/2"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "front_z",
+      "expression": "-fit_gap"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "back_z",
+      "expression": "case_T+fit_gap"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lift",
+      "expression": "body_H-(floor_y+lip_H)*cos(tilt)-fit_gap*sin(tilt)"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "slot_W",
+      "expression": "case_W+2*fit_gap"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "inset_W",
+      "expression": "64 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "inset_H",
+      "expression": "11 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "inset_D",
+      "expression": "1.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "inset_Z",
+      "expression": "body_H/2"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "inset_R",
+      "expression": "2 mm"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "YZ",
+      "offset": "-body_W/2",
+      "name": "Trapezoid body side"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "rear_Y",
+          0
+        ],
+        [
+          "front_Y",
+          0
+        ],
+        [
+          "front_Y-body_H*tan(tilt)",
+          "body_H"
+        ],
+        [
+          "rear_Y",
+          "body_H"
+        ]
+      ],
+      "closed": true
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "body_W",
+      "operation": "new",
+      "body_name": "BlockStand",
+      "name": "Simple sloped block"
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "slot_W",
+      "width": 80,
+      "height": "case_T+2*fit_gap",
+      "corner": [
+        "-slot_W/2",
+        "floor_y",
+        "front_z"
+      ],
+      "operation": "new",
+      "body_name": "Groove tool",
+      "name": "Continuous full width groove tool"
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "Groove tool"
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "angle": "90 deg+tilt",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "translate": [
+        0,
+        0,
+        "lift"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "BlockStand",
+      "tools": [
+        "Groove tool"
+      ],
+      "operation": "cut",
+      "name": "Full case insertion groove"
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "inset_W",
+      "width": "2*inset_D",
+      "height": "inset_H",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "operation": "new",
+      "body_name": "Inset tool"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "body": "Inset tool",
+      "edges": [
+        [
+          -32,
+          0,
+          -5.5
+        ],
+        [
+          -32,
+          0,
+          5.5
+        ],
+        [
+          32,
+          0,
+          -5.5
+        ],
+        [
+          32,
+          0,
+          5.5
+        ]
+      ],
+      "radius": "inset_R",
+      "name": "Rounded central recess"
+    }
+  },
+  {
+    "command": "solid.move",
+    "params": {
+      "bodies": [
+        "Inset tool"
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "angle": "tilt",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "translate": [
+        0,
+        "front_Y-inset_Z*tan(tilt)",
+        "inset_Z"
+      ]
+    }
+  },
+  {
+    "command": "solid.combine",
+    "params": {
+      "target": "BlockStand",
+      "tools": [
+        "Inset tool"
+      ],
+      "operation": "cut",
+      "name": "Recess in sloped front wall"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        -43,
+        -23,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "BlockStand"
+      ],
+      "name": "Optional feet -43 -23"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        -43,
+        15,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "BlockStand"
+      ],
+      "name": "Optional feet -43 15"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        43,
+        -23,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "BlockStand"
+      ],
+      "name": "Optional feet 43 -23"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        43,
+        15,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "BlockStand"
+      ],
+      "name": "Optional feet 43 15"
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "BlockStand"
+      ],
+      "color": "#3a535e",
+      "pbr": {
+        "metallic": 0,
+        "roughness": 0.65,
+        "dielectric_ior": 1.47
+      }
+    }
+  },
+  {
+    "command": "document.metadata.set",
+    "params": {
+      "values": {
+        "project": "ESPD35 SDR",
+        "revision": "A",
+        "description": "Block shaped desktop dock with 15 degree tilted continuous groove and central front inset",
+        "com.codex.espd35.blockstand": {
+          "hardware": "LaskaKit ESPD-3.5 rev1.0 ESP32-WROOM-32E",
+          "case_revision": "B",
+          "tilt_from_vertical_deg": 15,
+          "physical_fit_tested": false
+        }
+      }
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  }
+]
