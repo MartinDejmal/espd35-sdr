@@ -9,9 +9,12 @@
   "bottom_solid_layers": 6,
   "infill_percent": 20,
   "supports": false,
-  "estimated_normal_seconds": 3812,
-  "filament_g": 39.56,
+  "estimated_normal_seconds": 3815,
+  "filament_g": 39.54,
   "gcode_format": "ASCII text",
   "physical_fit_verified": false,
-  "final_gui_preview_verified": false
+  "final_gui_preview_verified": false,
+  "design_revision": "B",
+  "first_revision_printed": true,
+  "validation_note": "RevB CLI export and embedded settings checked; GUI toolpath preview not verified."
 }

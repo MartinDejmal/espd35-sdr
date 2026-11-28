@@ -384,6 +384,38 @@
   {
     "command": "parameters.add",
     "params": {
+      "name": "post_relief",
+      "expression": 0.2,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "far_post_shift",
+      "expression": 5,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "sd_usb_shift",
+      "expression": 1,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "power_usb_shift",
+      "expression": 5,
+      "unit": "mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
       "name": "pcb_back",
       "expression": "pcb_z + board_T",
       "unit": "mm"
@@ -417,7 +449,7 @@
     "command": "parameters.add",
     "params": {
       "name": "sd_x",
-      "expression": "sd_from_left-board_L/2",
+      "expression": "sd_from_left-board_L/2-sd_usb_shift",
       "unit": "mm"
     }
   },
@@ -433,7 +465,7 @@
     "command": "parameters.add",
     "params": {
       "name": "power_x",
-      "expression": "power_from_left-board_L/2",
+      "expression": "power_from_left-board_L/2-power_usb_shift",
       "unit": "mm"
     }
   },
@@ -634,7 +666,7 @@
       "radius": "front_post_R",
       "height": "pcb_z-wall",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "1*pitch_Y/2",
         "wall"
       ],
@@ -649,11 +681,11 @@
     "command": "solid.cylinder",
     "params": {
       "radius": "post_R",
-      "height": "case_depth-wall-pcb_back",
+      "height": "case_depth-wall-pcb_back-post_relief",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "1*pitch_Y/2",
-        "pcb_back"
+        "pcb_back+post_relief"
       ],
       "operation": "join",
       "targets": [
@@ -683,11 +715,11 @@
     "command": "solid.cylinder",
     "params": {
       "radius": "post_R",
-      "height": "case_depth-wall-pcb_back",
+      "height": "case_depth-wall-pcb_back-post_relief",
       "base": [
         "-1*pitch_X/2",
         "1*pitch_Y/2",
-        "pcb_back"
+        "pcb_back+post_relief"
       ],
       "operation": "join",
       "targets": [
@@ -717,11 +749,11 @@
     "command": "solid.cylinder",
     "params": {
       "radius": "post_R",
-      "height": "case_depth-wall-pcb_back",
+      "height": "case_depth-wall-pcb_back-post_relief",
       "base": [
         "-1*pitch_X/2",
         "-1*pitch_Y/2",
-        "pcb_back"
+        "pcb_back+post_relief"
       ],
       "operation": "join",
       "targets": [
@@ -736,7 +768,7 @@
       "radius": "front_post_R",
       "height": "pcb_z-wall",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "-1*pitch_Y/2",
         "wall"
       ],
@@ -751,11 +783,11 @@
     "command": "solid.cylinder",
     "params": {
       "radius": "post_R",
-      "height": "case_depth-wall-pcb_back",
+      "height": "case_depth-wall-pcb_back-post_relief",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "-1*pitch_Y/2",
-        "pcb_back"
+        "pcb_back+post_relief"
       ],
       "operation": "join",
       "targets": [
@@ -846,7 +878,7 @@
       "diameter": "pilot_d",
       "height": "pilot_depth+0.1",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "1*pitch_Y/2",
         "pcb_z-pilot_depth"
       ],
@@ -863,7 +895,7 @@
       "diameter": "screw_clear_d",
       "height": "case_depth-pcb_back+0.2",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "1*pitch_Y/2",
         "pcb_back-0.1"
       ],
@@ -880,7 +912,7 @@
       "diameter": "head_d",
       "height": "head_depth+0.1",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "1*pitch_Y/2",
         "case_depth-head_depth"
       ],
@@ -999,7 +1031,7 @@
       "diameter": "pilot_d",
       "height": "pilot_depth+0.1",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "-1*pitch_Y/2",
         "pcb_z-pilot_depth"
       ],
@@ -1016,7 +1048,7 @@
       "diameter": "screw_clear_d",
       "height": "case_depth-pcb_back+0.2",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "-1*pitch_Y/2",
         "pcb_back-0.1"
       ],
@@ -1033,7 +1065,7 @@
       "diameter": "head_d",
       "height": "head_depth+0.1",
       "base": [
-        "1*pitch_X/2",
+        "pitch_X/2-far_post_shift",
         "-1*pitch_Y/2",
         "case_depth-head_depth"
       ],
@@ -1470,7 +1502,7 @@
     "params": {
       "values": {
         "project": "ESPD35 SDR",
-        "revision": "A",
+        "revision": "B",
         "com.codex.espd35": {
           "board": "LaskaKit ESPD-3.5 rev1.0",
           "pcb_mm": [
@@ -1479,12 +1511,15 @@
             1.57
           ],
           "mount_pitch_mm": [
-            94,
+            89,
             50
           ],
           "fasteners": "4 x M2x14, pilot holes 1.7 mm",
           "reference_step": "https://github.com/LaskaKit/ESPD-35/blob/main/3D/old/ESPDisplay-IPS-Capacitive.step",
-          "fit": "CAD-reference fit; physical print fit not yet tested"
+          "fit": "Revision B from first physical print feedback; revised fit not yet printed",
+          "physical_pcb_thickness_mm": 1.5,
+          "post_relief_mm": 0.2,
+          "changes": "Rear posts shortened 0.2 mm; +X mounting axes shifted -5 mm; microSD -1 mm X; POWER -5 mm X; USB side openings and outer dimensions unchanged"
         }
       }
     }

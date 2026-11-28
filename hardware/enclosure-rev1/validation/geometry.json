@@ -1,17 +1,168 @@
 {
+  "design_revision": "B",
   "hardware": "LaskaKit ESPD-3.5 rev1.0 / ESP32-WROOM-32E",
   "assembled_size_mm": [
     105,
     61,
     19
   ],
-  "physical_fit_tested": false,
+  "physical_feedback": "Revision A printed: USB side fits; seam gap, microSD/POWER offsets and far mounting axes corrected in B. Revision B not yet printed.",
+  "full_populated_reference_step_fit_checked": false,
+  "reference_step_note": "Manufacturer old STEP no longer represents the user measured mounting axes and cutouts; old full-PCB clearance report does not apply to revision B.",
+  "screw_axes_xy_mm": [
+    [
+      -47,
+      -25
+    ],
+    [
+      -47,
+      25
+    ],
+    [
+      42,
+      -25
+    ],
+    [
+      42,
+      25
+    ]
+  ],
+  "rear_post_contact_z_mm": 8.47,
+  "front_post_contact_z_mm": 6.7,
+  "pcb_gap_mm": 1.77,
+  "reported_pcb_thickness_mm": 1.5,
+  "case_interference": {
+    "boolean_ms": 85.774,
+    "budget_exceeded": false,
+    "budget_s": 30.0,
+    "checked": 2,
+    "count": 0,
+    "interferences": [],
+    "ms": 134.044,
+    "pairs_candidate": 1,
+    "pairs_cleared": 0,
+    "pairs_excluded": 0,
+    "pairs_intersected": 1,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "Front",
+        "b": "Rear",
+        "boolean_ms": 85.774,
+        "ms": 85.783,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 1,
+    "truncated": false,
+    "unchecked": []
+  },
+  "native_measure": {
+    "bodies": [
+      {
+        "area_mm2": 10811.108942669,
+        "bbox": {
+          "max": [
+            52.5,
+            30.500000000000004,
+            10.5
+          ],
+          "min": [
+            -52.5,
+            -30.5,
+            -2.5035529205297665e-14
+          ]
+        },
+        "center_of_mass": [
+          0.822708514398565,
+          -0.43492946704869667,
+          3.1968668684087254
+        ],
+        "closed": true,
+        "density_g_cm3": 1.29,
+        "edges": 245,
+        "face_types": {
+          "cone": 8,
+          "cylinder": 20,
+          "plane": 69
+        },
+        "faces": 97,
+        "kernel": {
+          "edges": 245,
+          "faces": 97,
+          "shells": 1,
+          "vertices": 158
+        },
+        "mass_g": 14.332426677299722,
+        "material": "Default",
+        "measured_by": "smlib",
+        "name": "Front",
+        "notes": [],
+        "vertices": 158,
+        "volume_mm3": 11110.408276976528
+      },
+      {
+        "area_mm2": 19027.32250417826,
+        "bbox": {
+          "max": [
+            52.5,
+            30.500000000000004,
+            19.000000000000014
+          ],
+          "min": [
+            -52.5,
+            -30.5,
+            8.469999999999997
+          ]
+        },
+        "center_of_mass": [
+          0.6198460338740578,
+          -0.3066549608588768,
+          16.40786160535223
+        ],
+        "closed": true,
+        "density_g_cm3": 1.29,
+        "edges": 313,
+        "face_types": {
+          "cone": 4,
+          "cylinder": 40,
+          "plane": 73
+        },
+        "faces": 117,
+        "kernel": {
+          "edges": 313,
+          "faces": 117,
+          "shells": 1,
+          "vertices": 206
+        },
+        "mass_g": 26.33630110729139,
+        "material": "Default",
+        "measured_by": "smlib",
+        "name": "Rear",
+        "notes": [],
+        "vertices": 206,
+        "volume_mm3": 20415.737292473947
+      }
+    ],
+    "body_count": 2,
+    "total": {
+      "area_mm2": 29838.43144684726,
+      "edges": 558,
+      "faces": 214,
+      "mass_g": 40.66872778459111,
+      "open_bodies_skipped": 0,
+      "vertices": 364,
+      "volume_mm3": 31526.145569450477
+    }
+  },
   "mesh_checks": {
     "predni-ramecek.stl": {
-      "triangles": 47072,
+      "triangles": 46894,
       "non_manifold_edges": 0,
       "degenerate_triangles": 0,
-      "volume_mm3": 11119.75476535591,
+      "volume_mm3": 11109.948800248685,
       "bbox": {
         "min": [
           -52.5,
@@ -26,10 +177,10 @@
       }
     },
     "zadni-vicko.stl": {
-      "triangles": 94962,
+      "triangles": 91340,
       "non_manifold_edges": 0,
       "degenerate_triangles": 0,
-      "volume_mm3": 20417.89145741251,
+      "volume_mm3": 20415.319547448416,
       "bbox": {
         "min": [
           -52.5,
@@ -39,112 +190,23 @@
         "max": [
           52.5,
           30.5,
-          10.729999542236328
+          10.529999732971191
         ]
       }
     }
   },
   "parameter_check": {
-    "errors": [],
-    "measure": {
-      "bodies": [
-        {
-          "bbox": {
-            "max": [
-              52.7,
-              30.7,
-              10.5
-            ],
-            "min": [
-              -52.70000000000001,
-              -30.7,
-              -1.4921397450962066e-13
-            ]
-          },
-          "closed": true,
-          "faces": 98,
-          "name": "Front",
-          "volume_mm3": 12042.596679192377
-        },
-        {
-          "bbox": {
-            "max": [
-              52.7,
-              30.70000000000001,
-              20.000000000000007
-            ],
-            "min": [
-              -52.7,
-              -30.7,
-              8.269999999999998
-            ]
-          },
-          "closed": true,
-          "faces": 117,
-          "name": "Rear",
-          "volume_mm3": 22996.13647766778
-        }
-      ],
-      "body_count": 2,
-      "total": {
-        "volume_mm3": 35038.73315686016
-      }
-    },
-    "parameter_errors": [],
-    "recomputed": 49,
-    "restored": true,
     "set": {
-      "case_depth": "20 mm",
-      "wall": "2.6 mm"
+      "far_post_shift": "4.8 mm",
+      "post_relief": "0.1 mm",
+      "power_usb_shift": "4.9 mm",
+      "sd_usb_shift": "0.9 mm"
     },
-    "values": {
-      "case_depth": 20.0,
-      "wall": 2.6
-    },
-    "warnings": []
+    "errors": [],
+    "parameter_errors": [],
+    "warnings": [],
+    "restored": true,
+    "recomputed": 41
   },
-  "reference_interference": [
-    {
-      "boolean_ms": 2782.746,
-      "budget_exceeded": false,
-      "budget_s": 45.0,
-      "checked": 204,
-      "count": 0,
-      "interferences": [],
-      "ms": 4709.044,
-      "pairs_candidate": 404,
-      "pairs_cleared": 401,
-      "pairs_excluded": 290,
-      "pairs_intersected": 3,
-      "pairs_not_checked": 0,
-      "skipped_pairs": 0,
-      "slowest": [
-        {
-          "a": "Rear",
-          "b": "Board",
-          "boolean_ms": 1347.009,
-          "ms": 1347.02,
-          "tessellate_ms": 0.0
-        },
-        {
-          "a": "Front",
-          "b": "Board",
-          "boolean_ms": 1324.463,
-          "ms": 1324.466,
-          "tessellate_ms": 0.0
-        },
-        {
-          "a": "Front",
-          "b": "Rear",
-          "boolean_ms": 111.275,
-          "ms": 111.277,
-          "tessellate_ms": 0.0
-        }
-      ],
-      "tessellate_ms": 0.0,
-      "threads": 3,
-      "truncated": false,
-      "unchecked": []
-    }
-  ]
+  "timeline_errors": []
 }

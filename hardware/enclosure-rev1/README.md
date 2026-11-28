@@ -1,22 +1,41 @@
-# Krabička pro ESPD-35 rev. 1.0
+# Krabička pro ESPD-35 rev. 1.0 – konstrukční revize B
 
 Dvoudílná krabička pro **LaskaKit ESPD-3.5 revize 1.0 s ESP32-WROOM-32E**. Přední rámeček a zadní víčko mají dohromady **105 × 61 × 19 mm**. Návrh vznikl v lokálním SolidCraftu přes CLI/MCP.
 
 ![Vnitřní strany obou dílů](images/preview-inside.png)
 
-![Sestava s referenční deskou výrobce](images/preview-assembled.png)
+![Sestava revize B bez elektroniky](images/preview-assembled.png)
 
-*Náhledy CAD. Referenční elektronika slouží pouze ke kontrole usazení a není součástí tiskových modelů. Reálná fotografie bude doplněna po vytištění.*
+*Náhledy CAD konstrukční revize B, bez elektroniky. První verze A již byla vytištěna; revize B opravuje připomínky z tohoto výtisku. Reálná fotografie bude doplněna.*
 
 <!-- Po ověření výtisku přidej fotografii do images/enclosure-photo.jpg a nahraď tuto poznámku Markdown obrázkem. -->
+
+## Změny po prvním výtisku (A → B)
+
+Označení **B je revize krabičky**, nikoli revize desky: hardware zůstává **ESPD-35 v. 1.0**. Aktuální CAD, STL, oba 3MF a G-code v této složce již odpovídají revizi B. Původní verze A zůstává v historii Gitu.
+
+| Připomínka z výtisku | Úprava v revizi B |
+| --- | --- |
+| Poloviny nedosedaly, PCB má přibližně 1,5 mm | Čtyři přítlačné sloupky **zadního víčka zkráceny o 0,2 mm**; přední podpěry i výška desky zůstaly zachované |
+| USB strana sedí | USB a RESET výřezy, jejich výška a osy šroubů u USB zůstaly beze změny |
+| microSD výřez | Posun **1 mm směrem k hraně USB** |
+| POWER výřez | Posun **5 mm směrem k hraně USB**, blíž k microSD |
+| Sloupky protilehlé USB | Dvojice podpěr v obou dílech i odpovídající průchozí/pilotní otvory a zahloubení posunuty **5 mm směrem k USB** |
+| Zachovat symetrii čelního panelu | Obrys **105 × 61 × 19 mm**, přední okénko a jeho poloha beze změny |
+
+Souřadnice modelu: hrana USB je na **−X**. Osy šroubů u USB jsou `X=−47 mm`, protější `X=+42 mm` (dříve `+47 mm`); v obou případech `Y=±25 mm`. Rozteč je nyní **89 × 50 mm**, vnější šířka se nezmenšuje. Střed microSD je `X=−36,6131 mm`, POWER `X=+18,2164 mm`.
+
+Zkrácení zadních sloupků posunulo jejich dosedací plochu ze `Z=8,27` na `8,47 mm`. Přední podpěry končí ve `Z=6,70 mm`, takže mezera pro PCB je **1,77 mm**. Pro naměřené PCB kolem 1,5 mm to přidává montážní vůli; šrouby dotahuj lehce. Parametr `board_T=1.57 mm` zůstává původním konstrukčním podkladem, dodatečnou vůli řídí samostatný `post_relief=0.2 mm`, aby se neposunuly konektory ani displej.
+
+První výtisk A ověřil dobře sedící USB stranu, ale odhalil výše uvedené odchylky. **Revize B zatím nebyla znovu vytištěna.**
 
 ## Kompatibilita a konstrukce
 
 | Vlastnost | Hodnota |
 | --- | --- |
 | Určená deska | LaskaKit ESPD-3.5 **rev. 1.0**, **ESP32-WROOM-32E** |
-| Referenční PCB | 99 × 55 × 1,57 mm |
-| Upevnění PCB | 4 otvory Ø2,5 mm, rozteč 94 × 50 mm |
+| Výchozí referenční PCB | 99 × 55 × 1,57 mm; skutečná tloušťka přibližně 1,5 mm |
+| Upevnění PCB po korekci z výtisku | 4 otvory, rozteč os sloupků 89 × 50 mm |
 | Vnější rozměry sestavy | 105 × 61 × 19 mm |
 | Stěny a čela | 2,4 mm, vnější rohy R4 |
 | Průhled displeje | Přibližně 75 × 51,11 mm |
@@ -56,12 +75,12 @@ Naslicováno v **PrusaSlicer 3.0.0-alpha12**, profil `Prusa CORE One & One+ 0.4 
 | Brim | Bez brimu |
 | Tryska | 230 °C první vrstva, potom 225 °C |
 | Podložka | 60 °C, profil satin |
-| Odhad normálního režimu | **1 h 3 min 32 s** |
-| Spotřeba včetně přípravných extruzí | **39,56 g / 13,05 m PLA** |
+| Odhad normálního režimu | **1 h 3 min 35 s** |
+| Spotřeba včetně přípravných extruzí | **39,54 g / 13,05 m PLA** |
 
 Teploty jsou převzaté z instalovaného profilu Alzament pro tuto HF trysku. Oba díly leží rovnou vnější stranou na podložce a sloupky nahoru; rozložení zabírá přibližně 105 × 132 mm. Případně uprav kompenzaci sloní nohy podle své tiskárny.
 
-G-code byl úspěšně exportován a jeho uložené parametry ověřeny. Závěrečná vizuální kontrola náhledu v GUI nebyla dokončena po přerušení ovládání uživatelem. Před tiskem zkontroluj náhled vrstev, okolí otvorů a použitou tiskárnu/trysku. Fyzický výtisk ani skutečné usazení desky zatím nebyly ověřeny. Pro jinou tiskárnu nebo trysku projekt znovu naslicuj se správným profilem.
+G-code byl po změnách revize B znovu exportován a jeho uložené parametry ověřeny. Vizuální kontrola drah v GUI pro revizi B neproběhla. Před tiskem zkontroluj náhled vrstev, okolí otvorů a použitou tiskárnu/trysku. První verze A byla vytištěna; fyzické usazení opravené revize B zatím nebylo ověřeno. Pro jinou tiskárnu nebo trysku projekt znovu naslicuj se správným profilem.
 
 Opakované slicování z kořene repozitáře, například v PowerShellu:
 
@@ -84,7 +103,7 @@ Sloupky drží PCB; sklo displeje se nesmí sevřít mezi čela krabičky. Mezi 
 
 ## Úpravy v SolidCraftu
 
-Nativní model obsahuje rozměrové parametry, vůle a otvory. Po změnách znovu ověř kolize a délku šroubů; M2 × 14 mm platí pro výchozí hloubku 19 mm. Ze složky `cad/` lze geometrii znovu vytvořit a exportovat:
+Nativní model obsahuje rozměrové parametry, vůle a otvory. Korekce řídí `post_relief=0.2 mm`, `far_post_shift=5 mm`, `sd_usb_shift=1 mm` a `power_usb_shift=5 mm`. Po změnách znovu ověř kolize a délku šroubů; M2 × 14 mm platí pro výchozí hloubku 19 mm. Ze složky `cad/` lze geometrii znovu vytvořit a exportovat:
 
 ```powershell
 & 'C:\Program Files\SolidCraft\solidcraft-cli.exe' run espd35-rev1.json --save rebuilt.sc --quiet --param-check strict
@@ -95,6 +114,6 @@ Exportní skript začíná sestavenou krabičkou a poté zadní díl otočí a o
 
 ## Geometrické ověření
 
-[Report](validation/geometry.json) obsahuje kontrolu proti osazenému STEP výrobce a kontrolu sítí. Obě tělesa jsou uzavřená, STL nemají ne-manifoldní hrany ani degenerované trojúhelníky. Nebyly zjištěny kolize krabičky s referenční elektronikou ani mezi díly. Otvory šroubů jsou souosé s otvory PCB. Čisté přehrání modelovacího skriptu a změna parametrů `wall=2.6 mm`, `case_depth=20 mm` proběhly bez chyb; původní hodnoty byly obnoveny.
+[Report](validation/geometry.json) obsahuje aktuální kontrolu revize B. Obě tělesa jsou uzavřená a nemají vzájemné kolize; STL nemají ne-manifoldní hrany ani degenerované trojúhelníky. Topologie potvrdila čtyři souosé páry šroubových otvorů na `X=−47/+42 mm`, `Y=±25 mm` a zkrácení zadních sloupků o 0,2 mm. Vnější rozměry a parametry USB/RESET otvorů zůstaly zachované. Čisté přehrání zdrojového skriptu prošlo s přísnou kontrolou parametrů bez chyb. Zkušební změny všech čtyř korekčních parametrů proběhly bez chyb a původní hodnoty byly obnoveny.
 
-Tyto kontroly ověřují CAD geometrii. Nenahrazují zkušební výtisk a kontrolu skutečné revize desky.
+Původní starší STEP výrobce sloužil jako výchozí podklad revize A. Jeho rozteč a polohy některých prvků neodpovídají připomínkám ze skutečného výtisku, proto se na revizi B **nepřenáší původní tvrzení o nulových kolizích s kompletním referenčním PCB**. Aktuální korekce vycházejí z fyzického ověření uživatelem; revize B ještě potřebuje kontrolní výtisk.

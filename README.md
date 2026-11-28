@@ -99,15 +99,15 @@ Písmo má 16 úrovní vyhlazení a vykresluje se po řádcích bez velkého fra
 
 ## Krabička pro 3D tisk
 
-Pro **ESPD-3.5 rev. 1.0 s ESP32-WROOM-32E** je připravená dvoudílná krabička **105 × 61 × 19 mm** s otvory pro USB, microSD a tlačítka. Spojení: **4× M2 × 14 mm**. [Kompletní návod, modely a sestavení](hardware/enclosure-rev1/README.md).
+Pro **ESPD-3.5 rev. 1.0 s ESP32-WROOM-32E** je připravená dvoudílná krabička **konstrukční revize B, 105 × 61 × 19 mm** s otvory pro USB, microSD a tlačítka. Spojení: **4× M2 × 14 mm**. [Kompletní návod, modely a sestavení](hardware/enclosure-rev1/README.md).
 
 ![Krabička – CAD náhled obou dílů](hardware/enclosure-rev1/images/preview-inside.png)
 
 - [PrusaSlicer 3MF](hardware/enclosure-rev1/slicer/ESPD35-AlzamentPLA-0.20-COREOne.3mf): **CORE One, HF tryska 0,4 mm, Alzament Basic PLA, vrstva 0,2 mm**, 4 perimetry, 20 % výplň, bez podpor.
-- [Hotový G-code](hardware/enclosure-rev1/slicer/ESPD35-AlzamentPLA-0.20-COREOne.gcode): pouze pro tuto konfiguraci tiskárny; odhad **1 h 4 min / 39,6 g PLA**.
+- [Hotový G-code](hardware/enclosure-rev1/slicer/ESPD35-AlzamentPLA-0.20-COREOne.gcode): pouze pro tuto konfiguraci tiskárny; odhad **1 h 4 min / 39,5 g PLA**.
 - [Geometrický 3MF](hardware/enclosure-rev1/print/espd35-rev1-print.3mf), [STL](hardware/enclosure-rev1/print/), [STEP a parametrický SolidCraft](hardware/enclosure-rev1/cad/).
 
-Návrh je geometricky zkontrolovaný proti modelu výrobce. **Zkušební výtisk a fyzické usazení zatím nejsou ověřené**; reálná fotografie bude doplněna po vytištění. Slicování proběhlo v PrusaSliceru **3.0.0-alpha12**; podrobnosti a stav kontroly jsou v návodu.
+**První verze A byla vytištěna.** Revize B podle připomínek z výtisku zkracuje zadní sloupky o 0,2 mm, posouvá microSD o 1 mm, POWER a protější sloupky o 5 mm směrem k USB; vnější rozměry, přední okénko a USB strana zůstávají zachované. **Revize B ještě potřebuje ověření výtiskem**; reálná fotografie bude doplněna. Slicování proběhlo v PrusaSliceru **3.0.0-alpha12**; podrobnosti a stav kontroly jsou v návodu.
 
 ## Hotový firmware a první instalace
 
