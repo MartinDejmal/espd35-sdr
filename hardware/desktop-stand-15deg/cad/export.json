@@ -1,0 +1,34 @@
+[
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-stand-15deg.step",
+      "format": "step",
+      "bodies": [
+        "Stand"
+      ]
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-stand-15deg.stl",
+      "format": "stl",
+      "bodies": [
+        "Stand"
+      ],
+      "quality": "fine"
+    }
+  },
+  {
+    "command": "file.export",
+    "params": {
+      "path": "espd35-stand-15deg.3mf",
+      "format": "3mf",
+      "bodies": [
+        "Stand"
+      ],
+      "quality": "fine"
+    }
+  }
+]

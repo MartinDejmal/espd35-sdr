@@ -109,6 +109,12 @@ Pro **ESPD-3.5 rev. 1.0 s ESP32-WROOM-32E** je připravená dvoudílná krabičk
 
 **První verze A byla vytištěna.** Revize B podle připomínek z výtisku zkracuje zadní sloupky o 0,2 mm, posouvá microSD o 1 mm, POWER a protější sloupky o 5 mm směrem k USB; vnější rozměry, přední okénko a USB strana zůstávají zachované. **Revize B ještě potřebuje ověření výtiskem**; reálná fotografie bude doplněna. Slicování proběhlo v PrusaSliceru **3.0.0-alpha12**; podrobnosti a stav kontroly jsou v návodu.
 
+### Stolní stojánek s náklonem 15°
+
+K revizi B krabičky je připravený [jednodílný stolní stojánek](hardware/desktop-stand-15deg/README.md): základna **110 × 75 mm**, náklon **15° dozadu od svislice**, nízké zarážky mimo displej a volné boky pro USB kabel. Zadní opěry nekryjí větrání; microSD a POWER zůstávají přístupné. Připravené jsou STL, STEP, SolidCraft a PrusaSlicer projekt/G-code pro CORE One HF0,4 a Alzament PLA 0,2 mm (**1 h 32 min / 45,2 g**). Geometricky ověřeno s krabičkou; stojánek ještě nebyl fyzicky vytištěn.
+
+![Stolní stojánek](hardware/desktop-stand-15deg/images/preview-stand.png)
+
 ## Hotový firmware a první instalace
 
 Připravené obrazy jsou ve složce [firmware](firmware/):
@@ -254,6 +260,7 @@ Při aktualizaci rozhraní byly navíc na běžící desce ověřeny polohy 13 r
 - `tools/serial_update.py` — aktualizace; `tools/package_espd.py` — balení obrazů.
 - `firmware/`, `validation/` — binární obrazy a výsledek testu na desce.
 - `hardware/enclosure-rev1/` — krabička, parametrické CAD zdroje, tiskové soubory a návod.
+- `hardware/desktop-stand-15deg/` — stolní stojánek, náklon 15° od svislice, CAD a tiskové soubory.
 
 V repozitáři zůstávají i pomocné zdroje a dokumentace upstreamu pro jiné ESP32 čipy. **Neznamená to jejich podporu v této aplikaci**; výchozí sestavení a pinout jsou pouze pro výše uvedený hardware.
 

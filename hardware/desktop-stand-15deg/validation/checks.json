@@ -1,0 +1,225 @@
+{
+  "revision": "A",
+  "case": "ESPD35 rev1.0 enclosure revision B, 105x61x19 mm",
+  "tilt_from_vertical_deg": 15,
+  "tilt_from_table_deg": 75,
+  "physical_print_tested": false,
+  "analytic_volume": {
+    "base_volume_mm3": 32876.38934211693,
+    "cradle_stage_volume_mm3": 51040.29579635127,
+    "final_volume_mm3": 50820.384310599984,
+    "bbox_mm": [
+      110,
+      75,
+      50.39971584228536
+    ],
+    "lift_mm": 41.92372565373756,
+    "side_profile_yz": [
+      [
+        12.180587925497445,
+        9.988114217768064
+      ],
+      [
+        10.368854609779799,
+        16.74959500179154
+      ],
+      [
+        7.471077130912594,
+        15.973137866483977
+      ],
+      [
+        8.376943788771417,
+        12.59239747447224
+      ],
+      [
+        -10.94157273700995,
+        7.4160165724218245
+      ],
+      [
+        -22.45902024407212,
+        50.39971584228536
+      ],
+      [
+        -26.322723549228392,
+        49.36443966187528
+      ],
+      [
+        -40,
+        3
+      ],
+      [
+        14,
+        3
+      ]
+    ],
+    "base_overlap_per_side_mm2": 53.722323470101315
+  },
+  "mesh": {
+    "triangles": 6594,
+    "non_manifold_edges": 0,
+    "degenerate_triangles": 0,
+    "mesh_volume_mm3": 50820.3965031572,
+    "bbox": {
+      "min": [
+        -55.0,
+        -45.0,
+        0.0
+      ],
+      "max": [
+        55.0,
+        30.0,
+        50.399715423583984
+      ]
+    }
+  },
+  "case_fit": {
+    "boolean_ms": 177.685,
+    "budget_exceeded": false,
+    "budget_s": 30.0,
+    "checked": 3,
+    "count": 0,
+    "interferences": [],
+    "ms": 156.506,
+    "pairs_candidate": 3,
+    "pairs_cleared": 0,
+    "pairs_excluded": 0,
+    "pairs_intersected": 3,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "Front",
+        "b": "Rear",
+        "boolean_ms": 124.735,
+        "ms": 124.744,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Stand",
+        "b": "Rear",
+        "boolean_ms": 31.968,
+        "ms": 31.97,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Stand",
+        "b": "Front",
+        "boolean_ms": 20.983,
+        "ms": 20.985,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 3,
+    "truncated": false,
+    "unchecked": []
+  },
+  "access_keepouts": {
+    "Display front extrusion 30 mm": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 10.75,
+      "pairs_candidate": 1,
+      "pairs_cleared": 1,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    },
+    "USB cable straight exit 30 mm": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 7.1,
+      "pairs_candidate": 1,
+      "pairs_cleared": 1,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    },
+    "microSD top access": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 0.267,
+      "pairs_candidate": 0,
+      "pairs_cleared": 0,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    },
+    "POWER top access": {
+      "boolean_ms": 0.0,
+      "budget_exceeded": false,
+      "budget_s": 20.0,
+      "checked": 2,
+      "count": 0,
+      "interferences": [],
+      "ms": 0.21,
+      "pairs_candidate": 0,
+      "pairs_cleared": 0,
+      "pairs_excluded": 0,
+      "pairs_intersected": 0,
+      "pairs_not_checked": 0,
+      "skipped_pairs": 0,
+      "slowest": [],
+      "tessellate_ms": 0.0,
+      "threads": 0,
+      "truncated": false,
+      "unchecked": []
+    }
+  },
+  "parameter_check": {
+    "set": {
+      "base_W": "112 mm",
+      "fit_gap": "0.6 mm",
+      "tilt": "16 deg"
+    },
+    "errors": [],
+    "parameter_errors": [],
+    "warnings": [],
+    "restored": true,
+    "recomputed": 10
+  },
+  "timeline_errors": [],
+  "slicing": {
+    "slicer": "PrusaSlicer 3.0.0-alpha12",
+    "printer": "Prusa CORE One & One+ 0.4 HF",
+    "material": "Alzament Basic PLA",
+    "layer_mm": 0.2,
+    "perimeters": 4,
+    "infill_percent": 20,
+    "supports": false,
+    "normal_time_seconds": 5512,
+    "filament_g": 45.23,
+    "filament_mm": 14925.39,
+    "gui_toolpath_reviewed": false
+  }
+}

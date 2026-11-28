@@ -1,0 +1,522 @@
+[
+  {
+    "command": "file.new",
+    "params": {
+      "name": "ESPD35 rev1 B - desktop stand 15 degrees"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "case_W",
+      "expression": "105 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "case_H",
+      "expression": "61 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "case_T",
+      "expression": "19 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "tilt",
+      "expression": "15 deg"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "base_W",
+      "expression": "110 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "base_D",
+      "expression": "75 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "base_T",
+      "expression": "4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "base_Y",
+      "expression": "-7.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "corner_R",
+      "expression": "6 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rail_X",
+      "expression": "34 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rail_W",
+      "expression": "12 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "floor_T",
+      "expression": "3.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lip_H",
+      "expression": "3.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lip_T",
+      "expression": "3 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rear_T",
+      "expression": "4 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "fit_gap",
+      "expression": "0.5 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rear_top",
+      "expression": "14 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "rear_foot",
+      "expression": "-40 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "front_foot",
+      "expression": "14 mm"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "floor_y",
+      "expression": "-case_H/2"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "front_z",
+      "expression": "-fit_gap"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "back_z",
+      "expression": "case_T+fit_gap"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "floor_bottom",
+      "expression": "floor_y-floor_T"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lip_top",
+      "expression": "floor_y+lip_H"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "back_outer",
+      "expression": "back_z+rear_T"
+    }
+  },
+  {
+    "command": "parameters.add",
+    "params": {
+      "name": "lift",
+      "expression": "base_T-floor_bottom*cos(tilt)+back_outer*sin(tilt)-1 mm"
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": "base_W",
+      "width": "base_D",
+      "height": "base_T",
+      "center": [
+        0,
+        "base_Y",
+        "base_T/2"
+      ],
+      "operation": "new",
+      "body_name": "Stand",
+      "name": "Wide stable base"
+    }
+  },
+  {
+    "command": "solid.fillet",
+    "params": {
+      "body": "Stand",
+      "edges": [
+        [
+          -55,
+          -45,
+          2
+        ],
+        [
+          -55,
+          30,
+          2
+        ],
+        [
+          55,
+          -45,
+          2
+        ],
+        [
+          55,
+          30,
+          2
+        ]
+      ],
+      "radius": "corner_R",
+      "name": "Rounded base corners"
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "YZ",
+      "offset": "-1*rail_X-rail_W/2",
+      "name": "Left cradle side"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "-(floor_bottom)*sin(tilt)-(front_z-lip_T)*cos(tilt)",
+          "(floor_bottom)*cos(tilt)-(front_z-lip_T)*sin(tilt)+lift"
+        ],
+        [
+          "-(lip_top)*sin(tilt)-(front_z-lip_T)*cos(tilt)",
+          "(lip_top)*cos(tilt)-(front_z-lip_T)*sin(tilt)+lift"
+        ],
+        [
+          "-(lip_top)*sin(tilt)-(front_z)*cos(tilt)",
+          "(lip_top)*cos(tilt)-(front_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(floor_y)*sin(tilt)-(front_z)*cos(tilt)",
+          "(floor_y)*cos(tilt)-(front_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(floor_y)*sin(tilt)-(back_z)*cos(tilt)",
+          "(floor_y)*cos(tilt)-(back_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(rear_top)*sin(tilt)-(back_z)*cos(tilt)",
+          "(rear_top)*cos(tilt)-(back_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(rear_top)*sin(tilt)-(back_outer)*cos(tilt)",
+          "(rear_top)*cos(tilt)-(back_outer)*sin(tilt)+lift"
+        ],
+        [
+          "rear_foot",
+          "base_T-1 mm"
+        ],
+        [
+          "front_foot",
+          "base_T-1 mm"
+        ]
+      ],
+      "closed": true
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "-33 mm",
+          "9 mm"
+        ],
+        [
+          "-26 mm",
+          "34 mm"
+        ],
+        [
+          "-19 mm",
+          "9 mm"
+        ]
+      ],
+      "closed": true
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "rail_W",
+      "operation": "join",
+      "targets": [
+        "Stand"
+      ],
+      "name": "Left reinforced cradle"
+    }
+  },
+  {
+    "command": "sketch.create",
+    "params": {
+      "plane": "YZ",
+      "offset": "1*rail_X-rail_W/2",
+      "name": "Right cradle side"
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "-(floor_bottom)*sin(tilt)-(front_z-lip_T)*cos(tilt)",
+          "(floor_bottom)*cos(tilt)-(front_z-lip_T)*sin(tilt)+lift"
+        ],
+        [
+          "-(lip_top)*sin(tilt)-(front_z-lip_T)*cos(tilt)",
+          "(lip_top)*cos(tilt)-(front_z-lip_T)*sin(tilt)+lift"
+        ],
+        [
+          "-(lip_top)*sin(tilt)-(front_z)*cos(tilt)",
+          "(lip_top)*cos(tilt)-(front_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(floor_y)*sin(tilt)-(front_z)*cos(tilt)",
+          "(floor_y)*cos(tilt)-(front_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(floor_y)*sin(tilt)-(back_z)*cos(tilt)",
+          "(floor_y)*cos(tilt)-(back_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(rear_top)*sin(tilt)-(back_z)*cos(tilt)",
+          "(rear_top)*cos(tilt)-(back_z)*sin(tilt)+lift"
+        ],
+        [
+          "-(rear_top)*sin(tilt)-(back_outer)*cos(tilt)",
+          "(rear_top)*cos(tilt)-(back_outer)*sin(tilt)+lift"
+        ],
+        [
+          "rear_foot",
+          "base_T-1 mm"
+        ],
+        [
+          "front_foot",
+          "base_T-1 mm"
+        ]
+      ],
+      "closed": true
+    }
+  },
+  {
+    "command": "sketch.line",
+    "params": {
+      "points": [
+        [
+          "-33 mm",
+          "9 mm"
+        ],
+        [
+          "-26 mm",
+          "34 mm"
+        ],
+        [
+          "-19 mm",
+          "9 mm"
+        ]
+      ],
+      "closed": true
+    }
+  },
+  {
+    "command": "sketch.finish",
+    "params": {}
+  },
+  {
+    "command": "solid.extrude",
+    "params": {
+      "distance": "rail_W",
+      "operation": "join",
+      "targets": [
+        "Stand"
+      ],
+      "name": "Right reinforced cradle"
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        -43,
+        -33,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "Stand"
+      ],
+      "name": "Optional rubber pad pocket -43 -33"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        -43,
+        18,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "Stand"
+      ],
+      "name": "Optional rubber pad pocket -43 18"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        43,
+        -33,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "Stand"
+      ],
+      "name": "Optional rubber pad pocket 43 -33"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 10,
+      "height": 0.8,
+      "base": [
+        43,
+        18,
+        -0.1
+      ],
+      "operation": "cut",
+      "targets": [
+        "Stand"
+      ],
+      "name": "Optional rubber pad pocket 43 18"
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "Stand"
+      ],
+      "color": "#304b60",
+      "pbr": {
+        "metallic": 0,
+        "roughness": 0.6,
+        "dielectric_ior": 1.47
+      }
+    }
+  },
+  {
+    "command": "document.metadata.set",
+    "params": {
+      "values": {
+        "project": "ESPD35 SDR",
+        "revision": "A",
+        "description": "Desktop cradle for ESPD35, 15 degrees from vertical",
+        "com.codex.espd35.stand": {
+          "accessory": "Desktop cradle",
+          "tilt_from_vertical_deg": 15,
+          "case_revision": "B",
+          "hardware": "LaskaKit ESPD-3.5 rev1.0 ESP32-WROOM-32E",
+          "fit": "CAD verified, physical print not yet tested",
+          "print_orientation": "Flat base on bed, supports not intended"
+        }
+      }
+    }
+  },
+  {
+    "command": "inspect.measure",
+    "params": {}
+  }
+]
